@@ -1,6 +1,7 @@
 export EDITOR='vim'
 
-export SSH_AUTH_SOCK="$HOME/.bitwarden-ssh-agent.sock"
+# SSH_AUTH_SOCK intentionally lives in ~/.zshenv (src/zshenv), so that
+# non-interactive shells get it as well.
 
 export PATH="$(brew --prefix)/bin:$PATH"
 export PATH=$PATH:/usr/local/bin

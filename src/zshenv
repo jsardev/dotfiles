@@ -1,0 +1,10 @@
+# Read by every zsh: interactive, login, scripts, and shells spawned by GUI apps
+# and coding agents. Keep this file tiny and free of anything slow.
+
+# ssh-agent lives in triwarden (SSH auth from the menu bar app).
+# Set here rather than in .zshrc so non-interactive shells also find it:
+# git commit signing, ssh from tools/agents, `zsh -lc`, `zsh -c`.
+# The socket only exists while triwarden runs; leave the inherited value alone otherwise.
+_triwarden_agent="/Users/jsarnowski/Library/Group Containers/FX3VR69P5K.io.github.sinhong2011.triwarden/agent.sock"
+[[ -S "$_triwarden_agent" ]] && export SSH_AUTH_SOCK="$_triwarden_agent"
+unset _triwarden_agent

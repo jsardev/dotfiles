@@ -36,6 +36,7 @@
 
 - link:
     ~/.zshrc: src/zshrc
+    ~/.zshenv: src/zshenv
     ~/.config/zsh: src/zsh
     ~/.config/starship.toml: src/starship.toml
     ~/.gitignore: src/gitignore
