@@ -28,7 +28,6 @@
     - ~/Workshop
     - ~/.config
     - ~/.config/zed
-    - ~/.config/ghostty
     - ~/.config/zsh
     - ~/.config/opencode/agents
     - ~/.config/opencode/commands
@@ -44,7 +43,6 @@
     ~/.lazygit.yml: src/lazygit.yml
     ~/.config/zed/settings.json: src/zed-config.json
     ~/.config/zed/keymap.json: src/zed-keymap.json
-    ~/.config/ghostty/config: src/ghostty/config
     ~/.config/rex: src/rex
     ~/.config/atuin/config.toml: src/atuin.toml
     ~/.config/opencode/opencode.jsonc: src/opencode/opencode.jsonc
@@ -104,7 +102,6 @@
 
     - dockutil --remove all
     - dockutil --add '/Applications/Zen.app'
-    - dockutil --add '/Applications/Ghostty.app'
     - dockutil --add '/Applications/Zed.app'
     - dockutil --add '/Applications/Figma.app'
     - dockutil --add '/Applications/Notion.app'

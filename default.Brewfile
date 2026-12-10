@@ -180,10 +180,6 @@ brew "just"
 ## CASKS ##
 ###########
 
-# Terminal emulator
-# https://github.com/ghostty-org/ghostty
-cask "ghostty"
-
 # Terminal multiplexer
 # https://www.superlogical.com/rex
 cask "rex-app"
