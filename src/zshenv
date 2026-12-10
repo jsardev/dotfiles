@@ -8,3 +8,4 @@
 _triwarden_agent="/Users/jsarnowski/Library/Group Containers/FX3VR69P5K.io.github.sinhong2011.triwarden/agent.sock"
 [[ -S "$_triwarden_agent" ]] && export SSH_AUTH_SOCK="$_triwarden_agent"
 unset _triwarden_agent
+. "$HOME/.cargo/env"
