@@ -184,6 +184,10 @@ brew "just"
 # https://github.com/ghostty-org/ghostty
 cask "ghostty"
 
+# Terminal multiplexer
+# https://www.superlogical.com/rex
+cask "rex-app"
+
 # Code editor
 # https://github.com/zed-industries/zed
 cask "zed"
