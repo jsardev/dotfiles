@@ -19,6 +19,8 @@ alias pip2='pip2'
 
 alias n='npm'
 alias p='pnpm'
+alias pw='pnpm --filter'
 alias px='pnpm dlx'
 alias y='yarn'
 alias yw='yarn workspace'
+alias npx='bunx'
