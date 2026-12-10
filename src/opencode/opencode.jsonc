@@ -1,0 +1,38 @@
+{
+  "agents": {
+    "title": {
+      "model": "magpie/auto/deepseek-v4.1-flash",
+    },
+  },
+  "model": "magpie/auto/deepseek-v4.1-flash",
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "magpie": {
+      "type": "remote",
+      "url": "http://127.0.0.1:3425/mcp/magpie/hub/opencode",
+      "enabled": true,
+    },
+    "rea": {
+      "type": "local",
+      "command": ["bunx", "rea", "mcp"],
+      "enabled": true,
+      "environment": {
+        "HOPPER_LAUNCHER_PATH": "/Users/jsarnowski/Applications/Hopper Disassembler.app/Contents/MacOS/hopper",
+        "JAVA_HOME": "/Users/jsarnowski/.sdkman/candidates/java/current"
+      }
+    },
+  },
+  "providers": {
+    "magpie": {
+      "compatibility": {
+        "supportsPromptCacheKey": true,
+      },
+      "name": "magpie",
+      "package": "aisdk:@ai-sdk/openai-compatible",
+      "settings": {
+        "apiKey": "magpie",
+        "baseURL": "http://127.0.0.1:3425/v1",
+      },
+    },
+  },
+}
