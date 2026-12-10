@@ -33,5 +33,5 @@ it is linked.
 ~/.config/rex -> ~/dotfiles/src/rex
 ```
 
-Rex itself is not in Homebrew; install the app from
-https://www.superlogical.com/rex and the CLI comes with it.
+Rex comes from the `rex-app` cask, listed in `default.Brewfile`, and the CLI
+ships with the app.
