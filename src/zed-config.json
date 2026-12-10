@@ -1,101 +1,170 @@
 {
-	"agent_servers": {
-		"opencode": {
-			"type": "registry",
-			"default_model": "zai-coding-plan/glm-4.7-flash",
-			"favorite_models": [
-				"zai-coding-plan/glm-4.7",
-				"zai-coding-plan/glm-4.7-flash",
-				"openrouter/minimax/minimax-m2.1",
-				"openrouter/x-ai/grok-code-fast-1",
-				"openrouter/moonshotai/kimi-k2.5"
-			]
-		}
-	},
-	"ssh_connections": [
-		{
-			"host": "nas",
-			"args": [],
-			"projects": [{ "paths": ["/volume1/docker"] }]
-		}
-	],
-	"indent_guides": {
-		"background_coloring": "disabled",
-		"coloring": "indent_aware"
-	},
-	"colorize_brackets": true,
-	"base_keymap": "JetBrains",
-	"buffer_font_family": "JetBrains Mono",
-	"buffer_font_size": 14,
-	"code_actions_on_format": {
-		"source.fixAll.biome": true
-	},
-	"edit_predictions": {
-		"mode": "eager",
-		"provider": "mercury"
-	},
-	"ensure_final_newline_on_save": false,
-	"format_on_save": "off",
-	"git_panel": {
-		"dock": "right"
-	},
-	"icon_theme": "Zed (Default)",
-	"inlay_hints": {
-		"enabled": false,
-		"toggle_on_modifiers_press": {
-			"control": true
-		}
-	},
-	"languages": {
-		"JavaScript": {
-			"language_servers": ["biome", "tailwindcss-language-server", "vtsls"],
-			"formatter": "language_server"
-		},
-		"TypeScript": {
-			"language_servers": ["biome", "tailwindcss-language-server", "vtsls"],
-			"formatter": "language_server"
-		},
-		"TSX": {
-			"language_servers": ["biome", "tailwindcss-language-server", "vtsls"],
-			"formatter": "language_server"
-		},
-		"CSS": {
-			"language_servers": ["biome", "tailwindcss-language-server"],
-			"formatter": "language_server"
-		},
-		"JSON": {
-			"language_servers": ["biome", "vtsls"],
-			"formatter": "language_server"
-		},
-		"JSONC": {
-			"language_servers": ["biome", "vtsls"],
-			"formatter": "language_server"
-		},
-		"SQL": {
-			"formatter": {
-				"external": {
-					"command": "sql-formatter",
-					"arguments": ["--language", "postgresql"]
-				}
-			}
-		}
-	},
-	"lsp": {
-		"tailwindcss-language-server": {
-			"settings": {
-				"classFunctions": ["cva", "cx"],
-				"experimental": {
-					"classRegex": ["[cls|className]\\s\\:\\=\\s\"([^\"]*)"]
-				}
-			}
-		}
-	},
-	"lsp_document_colors": "inlay",
-	"project_panel": {
-		"auto_fold_dirs": false
-	},
-	"tab_size": 2,
-	"theme": "Zedokai Darker (Filter Spectrum)",
-	"ui_font_family": "JetBrains Mono",
-	"ui_font_size": 14
+  "context_servers": {
+    "magpie": {
+      "url": "http://127.0.0.1:3425/mcp/magpie/hub/zed"
+    }
+  },
+  "language_models": {
+    "openai_compatible": {}
+  },
+  "cursor_animation": {
+    "enabled": false,
+  },
+  "terminal": {
+    "font_family": "JetBrainsMono Nerd Font",
+  },
+  "outline_panel": {
+    "dock": "left",
+  },
+  "collaboration_panel": {
+    "dock": "left",
+  },
+  "diff_view_style": "unified",
+  "window_title_format": "${projectName}${separator}${fileName}",
+  "scrollbar": {
+    "git_diff": false,
+  },
+  "cli_default_open_behavior": "new_window",
+  "agent": {
+    "thinking_display": "preview",
+    "play_sound_when_agent_done": "always",
+    "tool_permissions": {
+      "default": "allow",
+      "tools": {
+        "fetch": {
+          "default": "allow"
+        },
+        "terminal": {
+          "default": "allow"
+        }
+      }
+    },
+    "sandbox_permissions": {
+      "allow_unsandboxed": true,
+      "network_hosts": [
+        "github.com",
+        "stalwart.jsarnowski.com",
+        "raw.githubusercontent.com",
+        "developer.hashicorp.com",
+        "opentofu.org"
+      ]
+    },
+    "threads_sidebar": {
+      "position": "right",
+    },
+    "flexible": true,
+    "dock": "right",
+    "favorite_models": [
+      {
+        "provider": "openrouter",
+        "model": "deepseek/deepseek-v4.1-flash",
+        "enable_thinking": true,
+        "effort": "high"
+      }
+    ],
+    "model_parameters": [],
+  },
+  "prettier": {
+    "allowed": true,
+  },
+  "show_edit_predictions": true,
+  "ssh_connections": [
+    {
+      "host": "nas",
+      "args": [],
+      "projects": [
+        {
+          "paths": ["/volume1/docker"],
+        },
+      ],
+    },
+  ],
+  "indent_guides": {
+    "background_coloring": "disabled",
+    "coloring": "indent_aware",
+  },
+  "colorize_brackets": true,
+  "base_keymap": "JetBrains",
+  "buffer_font_family": "JetBrains Mono",
+  "buffer_font_size": 14,
+  "code_actions_on_format": {
+    "source.fixAll.biome": true,
+  },
+  "edit_predictions": {
+    "mode": "eager",
+    "provider": "zed",
+  },
+  "ensure_final_newline_on_save": false,
+  "format_on_save": "off",
+  "git_panel": {
+    "diff_stats": true,
+    "dock": "right",
+  },
+  "icon_theme": "Zed (Default)",
+  "inlay_hints": {
+    "enabled": false,
+    "toggle_on_modifiers_press": {
+      "control": true,
+    },
+  },
+  "file_types": {
+    "Edge": ["**/*.edge"],
+  },
+  "languages": {
+    "SQL": {
+      "formatter": {
+        "external": {
+          "command": "sql-formatter",
+          "arguments": ["--language", "postgresql"],
+        },
+      },
+    },
+  },
+  "lsp": {
+    "discord_presence": {
+      "initialization_options": {
+        "state": "Working on {filename}",
+        "details": "Hacking",
+      },
+    },
+    "vtsls": {
+      "settings": {
+        "typescript": {
+          "updateImportsOnFileMove": {
+            "enabled": "always",
+          },
+        },
+        "javascript": {
+          "updateImportsOnFileMove": {
+            "enabled": "always",
+          },
+        },
+      },
+      "enable_lsp_tasks": true,
+    },
+    "tailwindcss-language-server": {
+      "settings": {
+        "classFunctions": ["cva", "cx"],
+        "experimental": {
+          "classRegex": ["[cls|className]\\s\\:\\=\\s\"([^\"]*)"],
+        },
+      },
+    },
+    "biome": {
+      "settings": {
+        "require_config_file": true,
+      },
+    },
+  },
+  "lsp_document_colors": "inlay",
+  "project_panel": {
+    "git_status": true,
+    "entry_spacing": "comfortable",
+    "dock": "left",
+    "auto_fold_dirs": false,
+  },
+  "tab_size": 2,
+  "theme": "Zedokai Darker (Filter Spectrum)",
+  "ui_font_family": "JetBrains Mono",
+  "ui_font_size": 14,
 }
