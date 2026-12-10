@@ -56,3 +56,6 @@
 [filter "remove-signingkey"]
 	smudge = cat
 	clean = sed '/signingkey =/d'
+
+[gpg "ssh"]
+	allowedSignersFile = /Users/jsarnowski/.ssh/allowed_signers
