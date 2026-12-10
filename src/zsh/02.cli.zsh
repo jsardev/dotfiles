@@ -1,3 +1,6 @@
+# orbstack command-line tools, completions and shell integration
+source ~/.orbstack/shell/init.zsh 2>/dev/null || :
+
 # z
 . $(brew --prefix)/etc/profile.d/z.sh
 
