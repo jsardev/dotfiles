@@ -1,0 +1,167 @@
+# Datalab documentation tree
+
+Local copy of https://docs.datalab.to/llms.txt, fetched 2026-12-13 09:10 UTC.
+
+Each entry is a local file at `reference/pages/<path>.md`.
+
+- [Welcome to Datalab](https://docs.datalab.to/index.md): Datalab provides document intelligence APIs to convert PDFs, spreadsheets, and images into structured, machine-readable outputs.
+- [Quickstart](https://docs.datalab.to/docs/welcome/quickstart.md): Get started with Datalab to convert PDFs, images, and documents into Markdown, HTML, or JSON in minutes.
+- [Python SDK](https://docs.datalab.to/docs/welcome/sdk.md): The Datalab Python SDK provides a simple interface for document conversion, pipelines, structured extraction, form fields, form filling, and file management.
+- [Document Conversion](https://docs.datalab.to/docs/welcome/sdk/conversion.md): Convert PDFs, images, and documents to Markdown, HTML, JSON, or chunks using the Datalab SDK.
+- [Structured Extraction](https://docs.datalab.to/docs/welcome/sdk/extraction.md): Extract structured data from documents using JSON schemas with the Datalab SDK.
+- [Document Segmentation](https://docs.datalab.to/docs/welcome/sdk/segmentation.md): Segment documents into logical sections using the Datalab SDK.
+- [Form Fields](https://docs.datalab.to/docs/welcome/sdk/form-fields.md): Find the fillable fields on each page of a PDF or image with the Datalab SDK.
+- [Form Filling](https://docs.datalab.to/docs/welcome/sdk/form-filling.md): Fill PDF and image forms with structured field data using the Datalab SDK.
+- [File Management](https://docs.datalab.to/docs/welcome/sdk/file-management.md): Upload, list, and manage files in Datalab storage using the SDK.
+- [Pipelines](https://docs.datalab.to/docs/welcome/sdk/pipelines.md): Create, version, and run document processing pipelines using the Datalab SDK.
+- [Command Line Interface](https://docs.datalab.to/docs/welcome/sdk/cli.md): Use the Datalab CLI to convert documents from the command line.
+- [API Overview](https://docs.datalab.to/docs/welcome/api.md): REST API reference for document conversion, form filling, and file management.
+- [API Limits & Rate Limiting](https://docs.datalab.to/docs/common/limits.md): File size limits, page limits, and rate limits for the Datalab API.
+- [Supported File Types](https://docs.datalab.to/docs/common/supportedfiletypes.md): File formats and extensions Datalab accepts for document conversion and extraction.
+- [Overview](https://docs.datalab.to/docs/on-prem/overview.md): Run inference on your own infrastructure
+- [API](https://docs.datalab.to/docs/on-prem/api.md): Our on-prem container's API mimics Datalab's API.
+- [Usage Analytics](https://docs.datalab.to/docs/on-prem/usage-analytics.md): Monitor inference request analytics and performance metrics in your on-prem deployment.
+- [Running the Container](https://docs.datalab.to/docs/on-prem/running-the-container.md): Getting our container up-and-running takes minutes.
+- [Version Policies](https://docs.datalab.to/platform/versioning.md): How Datalab versions its API, SDK, and on-prem container, and our backwards-compatibility guarantees.
+- [Webhooks](https://docs.datalab.to/platform/webhooks.md): Configure webhooks to receive real-time notifications when Datalab jobs complete.
+- [Billing](https://docs.datalab.to/platform/billing.md): How Datalab's per-page pricing, credits, and usage tracking work.
+- [Security Best Practices](https://docs.datalab.to/platform/security.md): Keep your Datalab integration secure with these best practices.
+- [Error Codes](https://docs.datalab.to/platform/errors.md): HTTP error codes, response formats, and retry guidance.
+- [Troubleshooting](https://docs.datalab.to/platform/troubleshooting.md): Common issues and solutions when using the Datalab API.
+- [Migration Guide](https://docs.datalab.to/platform/migration.md): Migrate from deprecated endpoints to the current API.
+- [Changelog](https://docs.datalab.to/platform/changelog.md): Changes to the Datalab API, web app and Python SDK, and releases of our open-source models and libraries.
+- [Recipes Overview](https://docs.datalab.to/docs/recipes/overview.md): End-to-end guides for common document processing workflows.
+- [Document Conversion](https://docs.datalab.to/docs/recipes/conversion/conversion-api-overview.md): Convert documents to Markdown, HTML, JSON, or chunks using the Convert API.
+- [Batch Processing](https://docs.datalab.to/docs/recipes/conversion/batch-documents.md): Convert multiple documents efficiently with parallel processing.
+- [Structured Extraction API](https://docs.datalab.to/docs/recipes/structured-extraction/api-overview.md): Extract structured JSON from documents with a JSON schema, with a citation for every field. From $2 per 1,000 pages.
+- [Balanced and Accurate Extraction Modes](https://docs.datalab.to/docs/recipes/structured-extraction/balanced-mode.md): Agentic structured extraction with per-field citations and flat all-in pricing.
+- [Saved Schemas](https://docs.datalab.to/docs/recipes/structured-extraction/saved-schemas.md): Create and manage reusable extraction schemas in the Datalab UI. Reference saved schemas by ID instead of sending the full schema with every request.
+- [Handling Long Documents](https://docs.datalab.to/docs/recipes/structured-extraction/handling-long-documents.md): Tips for structured extraction on documents with 50+ pages.
+- [Document Segmentation](https://docs.datalab.to/docs/recipes/document-segmentation/auto-segmentation.md): Automatically split multi-document PDFs into separate segments.
+- [Form Fields](https://docs.datalab.to/docs/recipes/form-fields/form-fields-api-overview.md): Find the fillable fields on every page of a PDF or image: blank lines, empty boxes, tick boxes and signature blanks, with their types, locations and printed labels.
+- [Form Filling](https://docs.datalab.to/docs/recipes/form-filling/form-filling-api-overview.md): Automatically fill PDF and image forms with structured data.
+- [Redaction](https://docs.datalab.to/docs/recipes/redaction/redaction-api-overview.md): Remove selected information from PDFs and images, with verification results.
+- [JATS XML and Accessible PDF](https://docs.datalab.to/docs/recipes/document-agent/jats-and-accessible-pdf.md): Run the published JATS XML and Accessible PDF processors and review their artifacts and verification results.
+- [File Upload](https://docs.datalab.to/docs/recipes/file-management/file-upload-api.md): Upload and manage files for use in pipelines and document processing.
+- [Pipelines](https://docs.datalab.to/docs/recipes/pipelines/pipeline-overview.md): Build versioned document processing pipelines by chaining processors together.
+- [Create a Pipeline](https://docs.datalab.to/docs/recipes/pipelines/create-pipeline.md): Build pipelines in the app or with the SDK to chain document processors.
+- [Pipeline Versioning](https://docs.datalab.to/docs/recipes/pipelines/pipeline-versioning.md): Manage pipeline drafts, publish immutable versions, and pin production deployments.
+- [Run a Pipeline](https://docs.datalab.to/docs/recipes/pipelines/run-pipeline.md): Execute pipelines with version selection, overrides, polling, and per-processor result retrieval.
+- [Run a Published Processor](https://docs.datalab.to/docs/recipes/pipelines/custom-processors.md): Run an existing published document processor with the Python SDK or REST API.
+- [Create Document](https://docs.datalab.to/docs/recipes/create-document/create-document-api-overview.md): Generate DOCX files from markdown with track changes support.
+- [Track Changes](https://docs.datalab.to/docs/recipes/extract-redlines-and-comments/track-changes-from-word-documents.md): Pull tracked changes and comments from Word documents, PDFs, and images for review workflows
+- [Compare modes](https://docs.datalab.to/docs/recipes/compare/overview.md): Compare Convert or Extract modes on your own documents, with the places where they differ checked against the page
+- [Compare with the SDK and API](https://docs.datalab.to/docs/recipes/compare/sdk.md): Start a comparison from code: run pipeline variants, read which one wins, and see why
+- [Health](https://docs.datalab.to/api-reference/health.md): This endpoint is used to check the health of the API.  Returns a JSON object with the key "status" set to "ok".
+- [Api Health](https://docs.datalab.to/api-reference/api-health.md): This endpoint is used to check the health of the API, given an API key.
+- [Generate Extraction Schemas](https://docs.datalab.to/api-reference/generate-extraction-schemas.md): For a given file, generate potential extraction schemas.
+- [[DEPRECATED] Table Recognition](https://docs.datalab.to/api-reference/[deprecated]-table-recognition.md): [DEPRECATED] This endpoint is deprecated and will be removed in the future. This endpoint is used to submit a request for table recognition.  The detected tables will be returned, as well as their parsed structure.
+- [[DEPRECATED] OCR](https://docs.datalab.to/api-reference/[deprecated]-ocr.md): [DEPRECATED] This endpoint is deprecated and will be removed in the future. This endpoint is used to submit a PDF or image for OCR.  The OCR text lines will be returned, along with their bbox and polygon coordinates.
+- [Form Filling](https://docs.datalab.to/api-reference/form-filling.md): Fill PDF or image forms with provided field data. Supports PDFs with and without native form fields.
+- [Redaction](https://docs.datalab.to/api-reference/redaction.md): Remove information from a PDF or image according to a redaction spec. The generated PDF is returned when available, including when verification checks fail. Inspect verdict and failing_checks before using it. Completed runs are charged even when verification fails. The report provides counts and che…
+- [Redaction Presets](https://docs.datalab.to/api-reference/redaction-presets.md): The built-in redaction specs that the 'preset' form field names.
+- [Create Document](https://docs.datalab.to/api-reference/create-document.md): Create a DOCX document from markdown with track changes support. Supports <ins>, <del>, and <comment> tags.
+- [Convert Document](https://docs.datalab.to/api-reference/convert-document.md): Convert a PDF, image, or document to markdown, HTML, JSON, or chunks. Use save_checkpoint=true to save parsed state for later /extract or /segment calls.
+- [Run Document Agent](https://docs.datalab.to/api-reference/run-document-agent.md): Run a published agent processor on a document. Address it with processor=<id>, optionally pinned to a version as <id>@<version>; omit the version to run the newest published one. The run configuration comes entirely from the processor's frozen contract.
+- [Run Custom Pipeline (Deprecated)](https://docs.datalab.to/api-reference/run-custom-pipeline-deprecated.md): Deprecated: custom processors are superseded by agent processors. Run POST /api/v1/agent with processor=<your custom processor id> (optionally pinned as <id>@<version>.0). An equivalent agent processor has already been created for every custom processor.
+- [Run Custom Processor (Deprecated)](https://docs.datalab.to/api-reference/run-custom-processor-deprecated.md): Deprecated: custom processors are superseded by agent processors. Run POST /api/v1/agent with processor=<your custom processor id> (optionally pinned as <id>@<version>.0). An equivalent agent processor has already been created for every custom processor.
+- [Track Changes](https://docs.datalab.to/api-reference/track-changes.md): Extract and display tracked changes and margin comments from DOCX or PDF documents (scanned PDFs supported). Returns markdown, HTML, and/or chunks with inline change annotations. DOCX changes are extracted exactly from the document; PDFs are read by a vision model.
+- [Form Fields](https://docs.datalab.to/api-reference/form-fields.md): Find the fillable fields on each page of a PDF or image: blank lines, empty boxes, tick boxes and signature blanks, with their printed labels.
+- [Marker Result Check](https://docs.datalab.to/api-reference/marker-result-check.md): Poll this endpoint to check status of Marker request and retrieve final results
+- [OCR Result Check](https://docs.datalab.to/api-reference/ocr-result-check.md): Poll this endpoint to check status of an OCR request and retrieve final results
+- [Table Rec Result Check](https://docs.datalab.to/api-reference/table-rec-result-check.md): Poll this endpoint to check status of Table Rec request and retrieve final results
+- [Extraction Schema Generation Result Check](https://docs.datalab.to/api-reference/extraction-schema-generation-result-check.md): Poll this endpoint to check status of an Extraction Schema Generation request and retrieve final results
+- [Form Filling Result Check](https://docs.datalab.to/api-reference/form-filling-result-check.md): Poll this endpoint to check status of a Form Filling request and retrieve the filled form
+- [Redaction Result Check](https://docs.datalab.to/api-reference/redaction-result-check.md): Poll this endpoint to check status of a Redaction request. The redacted PDF is returned when available, together with the verification verdict and failed checks.
+- [Create Document Result Check](https://docs.datalab.to/api-reference/create-document-result-check.md): Poll this endpoint to check status of a Create Document request and retrieve the generated document
+- [Convert Result Check](https://docs.datalab.to/api-reference/convert-result-check.md): Poll this endpoint to check the status of a Convert request and retrieve the converted document.
+- [Extract Result Check](https://docs.datalab.to/api-reference/extract-result-check.md): Poll this endpoint to check the status of an Extract request and retrieve the extracted structured data.
+- [Segment Result Check](https://docs.datalab.to/api-reference/segment-result-check.md): Poll this endpoint to check the status of a Segment request and retrieve the segmentation results.
+- [Agent Result Check](https://docs.datalab.to/api-reference/agent-result-check.md): Poll this endpoint to check the status of an Agent request and retrieve the results.
+- [Custom Processor Result Check (Deprecated)](https://docs.datalab.to/api-reference/custom-processor-result-check-deprecated.md): Poll this endpoint to check the status of a Custom Processor request and retrieve the results. Deprecated: custom processors are superseded by agent processors. Run POST /api/v1/agent with processor=<your custom processor id> (optionally pinned as <id>@<version>.0). An equivalent agent processor has…
+- [Form Fields Result Check](https://docs.datalab.to/api-reference/form-fields-result-check.md): Poll this endpoint to check the status of a Form Fields request and retrieve the fields found.
+- [Track Changes Result Check](https://docs.datalab.to/api-reference/track-changes-result-check.md): Poll this endpoint to check the status of a Track Changes request and retrieve the results.
+- [Delete Result](https://docs.datalab.to/api-reference/delete-result.md): Delete the stored result for a finished request.
+- [[DEPRECATED] Marker](https://docs.datalab.to/api-reference/[deprecated]-marker.md): **DEPRECATED**: Use the new endpoints instead: - `/convert` for document conversion - `/extract` for structured data extraction - `/segment` for document segmentation - `/custom-pipeline` for custom pipeline execution
+- [Extract Structured Data](https://docs.datalab.to/api-reference/extract-structured-data.md): Extract structured data from a document using a JSON schema. Provide a file for end-to-end processing, or a checkpoint_id from a previous /convert call to skip re-parsing.
+- [Segment Document](https://docs.datalab.to/api-reference/segment-document.md): Segment a document into sections using a schema. Returns page ranges for each identified segment. Provide a file for end-to-end processing, or a checkpoint_id from a previous /convert call.
+- [Check Pipeline Access](https://docs.datalab.to/api-reference/custom-processors/check-pipeline-access.md): Check if the current user's team has access to custom processors.
+- [Get Creation Allowance](https://docs.datalab.to/api-reference/custom-processors/get-creation-allowance.md): 2026 custom-processor CREATION allowance preview for the current team (§5).
+- [List Custom Pipelines](https://docs.datalab.to/api-reference/custom-processors/list-custom-pipelines.md): List all custom processors for a team. Returns processors ordered by creation date (newest first).
+- [Submit Custom Pipeline](https://docs.datalab.to/api-reference/custom-processors/submit-custom-pipeline.md): Submit a custom processor generation request.
+- [Get Custom Pipeline Status](https://docs.datalab.to/api-reference/custom-processors/get-custom-pipeline-status.md): Check the status of a custom processor generation request using the request_check_url from the initial submission.
+- [Archive Custom Pipeline](https://docs.datalab.to/api-reference/custom-processors/archive-custom-pipeline.md): Archive a custom processor (soft-delete). Available to any team member with pipeline access.
+- [Iterate Custom Pipeline](https://docs.datalab.to/api-reference/custom-processors/iterate-custom-pipeline.md): Iterate on an existing custom processor.
+- [List Pipeline Versions](https://docs.datalab.to/api-reference/custom-processors/list-pipeline-versions.md): List all versions of a custom processor, ordered by version descending.
+- [Get Processor Version Detail](https://docs.datalab.to/api-reference/custom-processors/get-processor-version-detail.md): Get detailed data for a specific processor version, including pipeline_params.
+- [Set Active Pipeline Version](https://docs.datalab.to/api-reference/custom-processors/set-active-pipeline-version.md): Set the active version of a custom processor. Changes the active_version pointer to any existing version.
+- [Get Pipelines Using Processor](https://docs.datalab.to/api-reference/custom-processors/get-pipelines-using-processor.md): List pipelines (from the Pipeline table) that reference this custom processor in their steps JSON.
+- [Describe Customizer](https://docs.datalab.to/api-reference/custom-processors/describe-customizer.md): Conversational endpoint for building a custom processor description. Accepts the chat history, returns the next assistant message. When the system has enough context, includes a proposed_description.
+- [Check Pipeline Access](https://docs.datalab.to/api-reference/custom-pipelines-deprecated/check-pipeline-access.md): Check if the current user's team has access to custom processors.
+- [Get Creation Allowance](https://docs.datalab.to/api-reference/custom-pipelines-deprecated/get-creation-allowance.md): 2026 custom-processor CREATION allowance preview for the current team (§5).
+- [List Custom Pipelines](https://docs.datalab.to/api-reference/custom-pipelines-deprecated/list-custom-pipelines.md): List all custom processors for a team. Returns processors ordered by creation date (newest first).
+- [Submit Custom Pipeline](https://docs.datalab.to/api-reference/custom-pipelines-deprecated/submit-custom-pipeline.md): Submit a custom processor generation request.
+- [Get Custom Pipeline Status](https://docs.datalab.to/api-reference/custom-pipelines-deprecated/get-custom-pipeline-status.md): Check the status of a custom processor generation request using the request_check_url from the initial submission.
+- [Archive Custom Pipeline](https://docs.datalab.to/api-reference/custom-pipelines-deprecated/archive-custom-pipeline.md): Archive a custom processor (soft-delete). Available to any team member with pipeline access.
+- [Iterate Custom Pipeline](https://docs.datalab.to/api-reference/custom-pipelines-deprecated/iterate-custom-pipeline.md): Iterate on an existing custom processor.
+- [List Pipeline Versions](https://docs.datalab.to/api-reference/custom-pipelines-deprecated/list-pipeline-versions.md): List all versions of a custom processor, ordered by version descending.
+- [Get Processor Version Detail](https://docs.datalab.to/api-reference/custom-pipelines-deprecated/get-processor-version-detail.md): Get detailed data for a specific processor version, including pipeline_params.
+- [Set Active Pipeline Version](https://docs.datalab.to/api-reference/custom-pipelines-deprecated/set-active-pipeline-version.md): Set the active version of a custom processor. Changes the active_version pointer to any existing version.
+- [Get Pipelines Using Processor](https://docs.datalab.to/api-reference/custom-pipelines-deprecated/get-pipelines-using-processor.md): List pipelines (from the Pipeline table) that reference this custom processor in their steps JSON.
+- [Describe Customizer](https://docs.datalab.to/api-reference/custom-pipelines-deprecated/describe-customizer.md): Conversational endpoint for building a custom processor description. Accepts the chat history, returns the next assistant message. When the system has enough context, includes a proposed_description.
+- [Request Upload Url](https://docs.datalab.to/api-reference/files/request-upload-url.md): Request a presigned upload URL for direct client-side upload to storage.
+- [Confirm Upload](https://docs.datalab.to/api-reference/files/confirm-upload.md): Confirm that a file was successfully uploaded to storage.
+- [Get File Metadata](https://docs.datalab.to/api-reference/files/get-file-metadata.md): Get metadata for an uploaded file.
+- [Delete File](https://docs.datalab.to/api-reference/files/delete-file.md): Delete an uploaded file.
+- [Get File Download Url](https://docs.datalab.to/api-reference/files/get-file-download-url.md): Generate presigned URL for downloading a file.
+- [List Files](https://docs.datalab.to/api-reference/files/list-files.md): List all uploaded files for the team.
+- [List Collections](https://docs.datalab.to/api-reference/collections/list-collections.md): List collections for the team.
+- [Create Collection](https://docs.datalab.to/api-reference/collections/create-collection.md): Create a new collection.
+- [Get Collection](https://docs.datalab.to/api-reference/collections/get-collection.md): Get collection summary and S3 sync status.
+- [Update Collection](https://docs.datalab.to/api-reference/collections/update-collection.md): Update collection name/description.
+- [Delete Collection](https://docs.datalab.to/api-reference/collections/delete-collection.md): Soft-delete (archive) collection.
+- [List Collection Files](https://docs.datalab.to/api-reference/collections/list-collection-files.md): List collection files with cursor pagination.
+- [Add Files To Collection](https://docs.datalab.to/api-reference/collections/add-files-to-collection.md): Link existing uploaded files to a collection.
+- [Remove File From Collection](https://docs.datalab.to/api-reference/collections/remove-file-from-collection.md): Unlink a file from a collection (does NOT delete the uploaded file).
+- [Create Comparison](https://docs.datalab.to/api-reference/comparisons/create-comparison.md): Run 2 to 4 variants of a pipeline on uploaded files or a collection, and compare their outputs.
+- [Get Comparison](https://docs.datalab.to/api-reference/comparisons/get-comparison.md): The status of a comparison, each variant's share of the differences, and each document.
+- [Get Comparison Differences](https://docs.datalab.to/api-reference/comparisons/get-comparison-differences.md): Where the variants read one document differently, and which reading matches the page.
+- [List Comparisons](https://docs.datalab.to/api-reference/comparisons/list-comparisons.md): The team's comparisons, newest first, without per-document results.
+- [List Pipelines](https://docs.datalab.to/api-reference/pipelines/list-pipelines.md): List pipelines for the team.
+- [Create Pipeline](https://docs.datalab.to/api-reference/pipelines/create-pipeline.md): Create a new pipeline for the team.
+- [Get Pipeline Execution](https://docs.datalab.to/api-reference/pipelines/get-pipeline-execution.md): Poll execution status. Returns per-step status with lookup keys for partial results.
+- [Get Step Result](https://docs.datalab.to/api-reference/pipelines/get-step-result.md): Fetch intermediate result for a specific pipeline execution step.
+- [Get Pipeline](https://docs.datalab.to/api-reference/pipelines/get-pipeline.md): Get pipeline by pipeline_id.
+- [Update Pipeline](https://docs.datalab.to/api-reference/pipelines/update-pipeline.md): Update pipeline steps and name. This is the auto-save path.
+- [Save Pipeline](https://docs.datalab.to/api-reference/pipelines/save-pipeline.md): Name a pipeline and mark it saved. This doesn't publish a version: POST /{pipeline_id}/versions does.
+- [Archive Pipeline](https://docs.datalab.to/api-reference/pipelines/archive-pipeline.md): Archive a pipeline, hiding it from the default list.
+- [Unarchive Pipeline](https://docs.datalab.to/api-reference/pipelines/unarchive-pipeline.md): Unarchive a pipeline, restoring it to the default list.
+- [List Pipeline Versions](https://docs.datalab.to/api-reference/pipelines/list-pipeline-versions.md): List all versions of a pipeline, newest first.
+- [Create Pipeline Version](https://docs.datalab.to/api-reference/pipelines/create-pipeline-version.md): Create a new version snapshot of the pipeline's current steps.
+- [Discard Draft](https://docs.datalab.to/api-reference/pipelines/discard-draft.md): Discard draft changes and reset Pipeline.steps to a published version's steps.
+- [Get Pipeline Rate](https://docs.datalab.to/api-reference/pipelines/get-pipeline-rate.md): Get the pipeline rate based on plan and effective processing region.
+- [Quote Parse Config](https://docs.datalab.to/api-reference/pipelines/quote-parse-config.md): Quote an AD-HOC convert config (no saved pipeline) — the authenticated playground's run receipt (F1 of the config-panel work).
+- [Run Pipeline](https://docs.datalab.to/api-reference/pipelines/run-pipeline.md): Execute a pipeline on a file, creating an execution DAG with per-step tracking and billing.
+- [List Pipeline Executions](https://docs.datalab.to/api-reference/pipelines/list-pipeline-executions.md): List recent executions for a pipeline.
+- [List Processors](https://docs.datalab.to/api-reference/agent-studio/list-processors.md): Platform processors + the team's own, with latest version, run counts (split by plane) and the windowed pass_rate. ``design_access`` is always false: the Agent Processor design plane is retired.
+- [Get Processor](https://docs.datalab.to/api-reference/agent-studio/get-processor.md): One processor with its full version history (oldest first).
+- [Rename Processor](https://docs.datalab.to/api-reference/agent-studio/rename-processor.md): Rename a TEAM processor (W5 naming): ``{"name": str}`` is the whole body — the name is the only mutable field (drafts and published versions alike; version contracts are untouched).
+- [List Processor Runs](https://docs.datalab.to/api-reference/agent-studio/list-processor-runs.md): The team's runs of this processor, newest first (version-groupable: each run carries its pinned version label; plane-filterable).
+- [Launch Processor Run](https://docs.datalab.to/api-reference/agent-studio/launch-processor-run.md): Launch an execution-plane run of this processor's newest PUBLISHED version over an uploaded document — the processor page's "New run".
+- [Get Run](https://docs.datalab.to/api-reference/agent-studio/get-run.md): RunCard-shaped detail: status, scorecard, check results with locators, error kind/message.
+- [Get Run Review](https://docs.datalab.to/api-reference/agent-studio/get-run-review.md): The full-review manifest (plan A5): source pages via the EXISTING thumbnail endpoint, the per-shape result payloads (INLINE from the run's own stored result — no artifact or intermediates listing, so no workspace path reaches a client).
+- [Get Run File](https://docs.datalab.to/api-reference/agent-studio/get-run-file.md): Authenticated proxy for the ONE lazily-loaded piece of the review: spilled sheet-block HTML.
+- [List Flags](https://docs.datalab.to/api-reference/agent-studio/list-flags.md): The team's flags, newest first; optionally scoped to one processor.
+- [Create Flag](https://docs.datalab.to/api-reference/agent-studio/create-flag.md): Flag a run finding (run review / drawer). The locator is validated against the locator grammar; surface.number is 0-indexed here. The flag is a row only: it feeds the review queue.
+- [List Extraction Schemas](https://docs.datalab.to/api-reference/extraction_schemas/list-extraction-schemas.md): List extraction schemas for the team.
+- [Create Extraction Schema](https://docs.datalab.to/api-reference/extraction_schemas/create-extraction-schema.md): Create a new extraction schema for the team.
+- [Get Extraction Schema](https://docs.datalab.to/api-reference/extraction_schemas/get-extraction-schema.md): Get extraction schema by ID.
+- [Update Extraction Schema](https://docs.datalab.to/api-reference/extraction_schemas/update-extraction-schema.md): Update extraction schema. Optionally create a new version.
+- [Delete Extraction Schema](https://docs.datalab.to/api-reference/extraction_schemas/delete-extraction-schema.md): Soft-delete (archive) extraction schema.
+## OpenAPI Specs
+- [openapi](https://www.datalab.to/openapi.json)
+## Optional
+- [Try Datalab for Free](https://www.datalab.to/auth/sign_up)
+- [Blog](https://www.datalab.to/blog)
+- [API Reference](https://docs.datalab.to/api-reference/health)
+This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.
