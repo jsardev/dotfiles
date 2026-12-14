@@ -58,6 +58,13 @@ Preferences:
 Rules:
 - Kończąc pracę w repo, zawsze robi commit; nie zostawia nieśledzonych ani niezacommitowanych zmian. (why: W prototypie sprite'ów zmiany zniknęły, bo nie były zacommitowane — poprosił: „proszę komituj, jak kończysz pracę”.)
 
+References:
+- OpenPencil udostępnia MCP pod http://127.0.0.1:7600/mcp. Gdy serwer ma token, odpowiada 401 + Bearer i magpie traktuje go jak OAuth (pętla logowania); rozwiązanie to tokenless clients w OpenPencil albo nagłówek Authorization dodany w magpie — magpie nie ma ustawienia `auth`, tylko `header=`.
+- Super (super.engineering) i Zeron czytają ten sam store sesji OpenCode (~/.local/share/opencode/opencode.db, tabela session_v2), ale historia jest per katalog: `se history list` pokazuje tylko czaty z danego worktree, a `resume_args: --session ses_...` wznawia rozmowę.
+
+Facts:
+- Zeron: po auto-update podmienia bundle aplikacji, a działający silnik dalej siedzi na starej wersji i odrzuca wbudowane pluginy (git, github, parallax-scenes) z błędem „packaged plugins-builtin directory identity changed”. Naprawa to pełny restart silnika (quit app + kill procesu), nie zamknięcie okna. (why: Zdiagnozowane 10 grudnia 2026; objawia się jako „zniknięte pluginy”.)
+
 When working in /Users/jsarnowski/Workshop/infrastructure:
 Rules:
 - W justfile nie wolno owijać recipe w `set -a; . terraform/state.env; set +a`. Plik ładuje się raz przez `set dotenv-load` i `set dotenv-filename := "terraform/state.env"`; przy braku pliku zmienne są puste i komenda sama pada. (why: Powtarzał się ten blok w trzech recipe; użytkownik uznał go za zbędne zaśmiecanie kodu.)
@@ -66,8 +73,29 @@ References:
 - Infrastruktura: repo GitHub jsardev/infrastructure, orkiestracja Terramate CLI + OpenTofu, apply z GitHub Actions, stan w OVH S3 s3://jsarnowski-tofu-state/terraform.tfstate; jedyny host produkcyjny to prd1 (ssh admin@prd1, port 789), jeden node klastra Uncloud.
 
 Facts:
+- NetBird (konto app.netbird.io): traffic logs i packet counter są dostępne tylko w planie Business — update_account odrzuca je z HTTP 401. Sieć `external` nie ma martwych zasobów: 7 zasobów bez grup (immich, n8n, ntfy, rallly, bookorbit, cloudreve, linkding) to backendy reverse-proxy services na klastrze eu1.netbird.services, wszystkie z auth:false, dlatego delete_network_resource kończy się 412 'in use by proxy'. (why: Sprawdzone 10 grudnia 2026 przy audycie konta NetBird; zapobiega ponownemu potraktowaniu tych zasobów jako martwej konfiguracji.)
 - NetBird: klucze setup nazywa się po grupie, do której enrolują (`servers` dla Ansible, `github-actions` dla CI), nigdy po nazwie hosta. prd1 jest peerem w grupie `servers`; zasoby prywatne to `vaultwarden.internal` i `pg1.uncloud.internal`, a CI dostaje efemerycznego peera przez akcję `resolve-private-services`.
 - Stategraph to rebrand Terrateam. Self-host OSS daje tylko orkiestrację; Infrastructure-as-a-Database (inventory, insights, SQL po stanie) jest wyłącznie w Enterprise. Decyzja: zostajemy przy orkiestracji + stanie w S3, bez IaDB. (why: Sprawdzone na żywym API: endpoint /states zwraca 404 na obrazie OSS; macierz wersji potwierdza Enterprise.)
 - PostgreSQL na pg1 ma strefę UTC ustawioną przez `ALTER SYSTEM SET timezone/log_timezone='UTC'` i `TZ=UTC` w Infisical (projekt postgres). `TZ` sam nie wystarcza na istniejącym wolumenie — initdb się nie powtarza, więc GUC trzeba ustawić przez ALTER SYSTEM albo `command:` w compose.
 - prd1: rola setup_maintenance trzyma /var/log/sudo-io pod limitem 2 GB (timer dzienny), journald 1 GB, cotygodniowy `docker image prune`. Do sprzątnięcia zostaje legacy /var/lib/pterodactyl (~15 GB) i wolumen calagopus-wings-data (~9 GB) — użytkownik zrobi to sam w osobnej sesji.
+
+When working in /Users/jsarnowski/Workshop/open-pencil:
+References:
+- OpenPencil: workspace w chmurze pod design.jsarnowski.com; trzyma dokumenty „Memoria — rekoncyliacja” (ekrany Karta sprawy) i „spotload” (ekrany A–F + Components). Designy przeniesione tam z Doopa 10 grudnia 2026.
+
+When working in /Users/jsarnowski/Workshop/memoria:
+Facts:
+- Memoria: lokalizacja grobu to nie kolumny, tylko schemat per cmentarz (location_scheme: NSPJ section+row, WAP section+place) plus typowane części (claim_location_part / grave_location_part) z raw i normalized. Draft: .scratch/schema/draft.sql, diagramy: .scratch/schema/er.md (Mermaid). (why: Wspólnie ustalone 10 grudnia 2026; user odrzucił uniwersalne kolumny i jeden string.)
+
+When working in /Users/jsarnowski/.zeron/worktrees/pixelsmith/quiet-summit:
+Facts:
+- Pixelsmith (prototyp generatora sprite'ów): Bun + ElysiaJS, generacja przez OpenRouter, wynik ma być prawdziwym pixel artem — dominanta bloku natywnej siatki, twarda paleta, bez subpikseli i miękkich cieni. Dropdown tylko modele z natywną alfą; Nano Banana nie ma alphy i wymagałby chroma key. (why: User odrzucił pierwszy wynik: „to nie jest pixel art, tam są subpiksele”.)
+
+## Verifying your own work: T3 Code browser first, Magpie Browser as fallback
+
+- When you build or change UI (an HTML file, a local app, a dev server, `dist/`) and want to check the result — click, test filters, scroll, take a screenshot — use the T3 Code in-app browser (`tools.browser.*`: `tabs.open({ url })` or `tabs.open({ path })`, `snapshot`, `click`, `fill`, `select`, `check`, `press`, `evaluate`, `screenshot`, `tabs.close`). Load the `browser` skill before the first call. It shows beside the conversation and never touches the user's Chrome.
+- Use Magpie Browser (`magpie-browser__browser`) only when the T3 Code browser is unavailable (`[browser.not_attached]`, tool missing, desktop app not open) or when the task is explicitly about the user's Chrome session (logins, cookies).
+- If the T3 Code browser is unavailable and you fall back to Magpie Browser, close every tab you opened. If neither browser works, say plainly what you did not verify.
+- Close the tabs you opened (`tabs.close` / `tab_close`) and say which browser you used ("via T3 Code browser", "via Magpie Browser").
+
 <!-- magpie:end -->
