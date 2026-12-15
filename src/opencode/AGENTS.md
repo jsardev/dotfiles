@@ -53,7 +53,7 @@
 ## Kaneo (MCP): titles and labels lowercase, project keys uppercase, the rest normal case
 
 - When you work with Kaneo through its MCP server, write titles and labels (tasks, projects, etc.) in lowercase.
-- When creating a Kaneo project, set its `slug` (the key used in ticket ids like `GHA-12`) to a Jira-style 3-letter uppercase abbreviation of the project name (e.g. `ghapal` -> `GHA`), never the full name.
+- When creating a Kaneo project, set its `slug` (the key used in ticket ids like `PHN-12`) to an uppercase abbreviation that is a meaningful mix of letters from the project name (e.g. `pinghorn` -> `PHN`), never mechanically the first 3 letters and never the full name.
 - Write everything else (descriptions, comments, and other text) in normal case.
 
 ## Memory
