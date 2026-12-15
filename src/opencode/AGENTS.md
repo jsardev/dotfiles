@@ -43,6 +43,19 @@
 - Breaking change: add `!` before the colon (`feat(api)!: drop v1`) and a `BREAKING CHANGE:` footer explaining the migration.
 - Write the body only when it adds why or context the subject cannot carry. One logical change per commit.
 
+## Verifying your own work: T3 Code browser first, Magpie Browser as fallback
+
+- When you build or change UI (an HTML file, a local app, a dev server, `dist/`) and want to check the result — click, test filters, scroll, take a screenshot — use the T3 Code in-app browser (`tools.browser.*`: `tabs.open({ url })` or `tabs.open({ path })`, `snapshot`, `click`, `fill`, `select`, `check`, `press`, `evaluate`, `screenshot`, `tabs.close`). Load the `browser` skill before the first call. It shows beside the conversation and never touches the user's Chrome.
+- Use Magpie Browser (`magpie-browser__browser`) only when the T3 Code browser is unavailable (`[browser.not_attached]`, tool missing, desktop app not open) or when the task is explicitly about the user's Chrome session (logins, cookies).
+- If the T3 Code browser is unavailable and you fall back to Magpie Browser, close every tab you opened. If neither browser works, say plainly what you did not verify.
+- Close the tabs you opened (`tabs.close` / `tab_close`) and say which browser you used ("via T3 Code browser", "via Magpie Browser").
+
+## Kaneo (MCP): titles and labels lowercase, project keys uppercase, the rest normal case
+
+- When you work with Kaneo through its MCP server, write titles and labels (tasks, projects, etc.) in lowercase.
+- When creating a Kaneo project, set its `slug` (the key used in ticket ids like `GHA-12`) to a Jira-style 3-letter uppercase abbreviation of the project name (e.g. `ghapal` -> `GHA`), never the full name.
+- Write everything else (descriptions, comments, and other text) in normal case.
+
 ## Memory
 
 What is known from earlier conversations with the user. Follow it unless the user says otherwise now. The project's own instruction files (AGENTS.md and the like) and docs come first: where a memory disagrees with them, follow the project's files and tell the user which memory is out of date. A rule or fact of one project belongs in that project's files; memory keeps what holds for the user across projects. This is a summary: more is remembered than it holds. When a memory_search tool is at hand (it may be listed only through your tool search), search it when you start a task, and before asking the user something they may have said before; save what they ask to be remembered with memory_save.
@@ -90,12 +103,4 @@ Facts:
 When working in /Users/jsarnowski/.zeron/worktrees/pixelsmith/quiet-summit:
 Facts:
 - Pixelsmith (prototyp generatora sprite'ów): Bun + ElysiaJS, generacja przez OpenRouter, wynik ma być prawdziwym pixel artem — dominanta bloku natywnej siatki, twarda paleta, bez subpikseli i miękkich cieni. Dropdown tylko modele z natywną alfą; Nano Banana nie ma alphy i wymagałby chroma key. (why: User odrzucił pierwszy wynik: „to nie jest pixel art, tam są subpiksele”.)
-
-## Verifying your own work: T3 Code browser first, Magpie Browser as fallback
-
-- When you build or change UI (an HTML file, a local app, a dev server, `dist/`) and want to check the result — click, test filters, scroll, take a screenshot — use the T3 Code in-app browser (`tools.browser.*`: `tabs.open({ url })` or `tabs.open({ path })`, `snapshot`, `click`, `fill`, `select`, `check`, `press`, `evaluate`, `screenshot`, `tabs.close`). Load the `browser` skill before the first call. It shows beside the conversation and never touches the user's Chrome.
-- Use Magpie Browser (`magpie-browser__browser`) only when the T3 Code browser is unavailable (`[browser.not_attached]`, tool missing, desktop app not open) or when the task is explicitly about the user's Chrome session (logins, cookies).
-- If the T3 Code browser is unavailable and you fall back to Magpie Browser, close every tab you opened. If neither browser works, say plainly what you did not verify.
-- Close the tabs you opened (`tabs.close` / `tab_close`) and say which browser you used ("via T3 Code browser", "via Magpie Browser").
-
 <!-- magpie:end -->
