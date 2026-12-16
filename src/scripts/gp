@@ -1,0 +1,96 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+usage() {
+  cat <<'EOF'
+Usage: gp <site-path> <directory> [git-pages-cli options...]
+
+Upload a local directory to pages.jsarnowski.com.
+
+Examples:
+  gp /my-site app/dist
+  gp / app/dist
+  gp /my-site app/dist --dry-run
+
+The publishing key is read from $GIT_PAGES_KEY when set, otherwise from
+Infisical (project git-pages, env prod, path /).
+EOF
+}
+
+if [[ $# -lt 1 || "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+  usage
+  exit 0
+fi
+
+if [[ $# -lt 2 ]]; then
+  usage >&2
+  exit 1
+fi
+
+site_path="$1"
+directory="$2"
+shift 2
+
+if ! command -v git-pages-cli >/dev/null 2>&1; then
+  echo "gp: git-pages-cli not found in PATH" >&2
+  exit 1
+fi
+
+if [[ ! -d "$directory" ]]; then
+  echo "gp: directory not found: $directory" >&2
+  exit 1
+fi
+
+site_path="${site_path#/}"
+site_path="${site_path%/}"
+
+if [[ -z "$site_path" ]]; then
+  site_url="https://pages.jsarnowski.com/"
+else
+  site_url="https://pages.jsarnowski.com/$site_path"
+fi
+
+if [[ -n "${GIT_PAGES_KEY:-}" ]]; then
+  key="$GIT_PAGES_KEY"
+else
+  if ! command -v infisical >/dev/null 2>&1; then
+    echo "gp: GIT_PAGES_KEY is not set and infisical is not in PATH" >&2
+    exit 1
+  fi
+
+  if ! command -v jq >/dev/null 2>&1; then
+    echo "gp: jq is required to read the Infisical project id" >&2
+    exit 1
+  fi
+
+  if ! project_json="$(infisical secrets-manager projects get git-pages -o json 2>/dev/null)"; then
+    echo "gp: could not read Infisical project git-pages (is infisical logged in?)" >&2
+    exit 1
+  fi
+
+  project_id="$(printf '%s' "$project_json" | jq -r '.id // empty')"
+  if [[ -z "$project_id" ]]; then
+    echo "gp: could not find Infisical project git-pages" >&2
+    exit 1
+  fi
+
+  if ! key="$(infisical secrets get GIT_PAGES_KEY --projectId "$project_id" --env prod --path / --plain 2>/dev/null)"; then
+    echo "gp: could not read GIT_PAGES_KEY from Infisical" >&2
+    exit 1
+  fi
+
+  if [[ -z "$key" ]]; then
+    echo "gp: GIT_PAGES_KEY is empty" >&2
+    exit 1
+  fi
+fi
+
+key_file="$(mktemp "${TMPDIR:-/tmp}/gp-key.XXXXXX")"
+chmod 600 "$key_file"
+trap 'rm -f "$key_file"' EXIT
+printf '%s' "$key" > "$key_file"
+unset key
+
+echo "Uploading $directory -> $site_url"
+git-pages-cli "$site_url" --password-file "$key_file" --upload-dir "$directory" "$@"

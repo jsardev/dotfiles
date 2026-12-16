@@ -48,6 +48,7 @@
     ~/.config/opencode/opencode.jsonc: src/opencode/opencode.jsonc
     ~/.config/opencode/agents: src/opencode/agents
     ~/.config/opencode/commands: src/opencode/commands
+    ~/.local/bin/gp: src/scripts/gp
 
 - shell:
     - ~/.dotfiles/src/scripts/create-secrets.sh
