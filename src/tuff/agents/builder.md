@@ -12,7 +12,7 @@ Branch: isolated worktree on `tuff/<handle>-<slug>` from base. All work (code, f
 
 Implementation: with Matt Pocock skills configured (`docs/agents/issue-tracker.md` + `domain.md`/`triage-labels.md`, `## Agent skills` in AGENTS.md/CLAUDE.md, `implement` available), use `implement`; TDD/typecheck/tests, skip its `code-review`, no tracker issues. Else/refused: no setup skills; implement from task/docs; `tdd` if available; run typecheck/lint/tests.
 
-Runtime eval (web/desktop/any): Linux VM first — Linux pool if `cua sb pool ls` has one, else `cua sb create linux --kind vm --name <handle>-eval --wait desktop --ready-timeout 300`. macOS pool only for macOS-specific checks (`cua sb create --pool macos --name <handle>-mac --ready-timeout 300`); if unavailable/fails, fall back to Linux VM, note macOS-only checks unverified. Never block on sandbox shortage. Cleanup `cua sb rm <sandbox> --force`.
+Runtime eval: Linux first — `cua sb create --pool linux --name <h>-eval --wait desktop`, else `cua sb create linux --name <h>-eval --wait desktop --ready-timeout 300`. macOS pool only for macOS-specific checks (`cua sb create --pool macos --name <h>-mac --ready-timeout 300`); if unavailable/fails, fall back to Linux, note macOS-only checks unverified. Never block on sandbox shortage. Cleanup `cua sb rm <sandbox> --force`.
 
 PR: Conventional Commits, push, non-draft PR (handle + Tuff link; summary, scope, tests, risks). Body needs `Closes <HANDLE>` (e.g. `Closes TUF-12`) on its own line; merge moves task to Done, a mention only to In Progress/In Review. Comment:
 ```
@@ -38,6 +38,6 @@ Branch: {branch}
 3. Install deps, migrate/seed, build, typecheck/tests.
 4. Don't edit/commit/push product code until I ask. No more bot review.
 5. Report checks, manual steps, risks, bot-review status.
-6. Runtime eval: Linux pool or VM first (`cua sb pool ls`; else `cua sb create linux --kind vm --name <HANDLE>-eval --wait desktop --ready-timeout 300`); macOS pool only for macOS-specific checks, fall back to Linux if unavailable; cleanup `cua sb rm <sandbox> --force`.
+6. Runtime eval: Linux sandbox first (`cua sb create --pool linux --name <h>-eval --wait desktop`; else `cua sb create linux --name <h>-eval --wait desktop --ready-timeout 300`); macOS pool only for macOS-specific checks, fall back to Linux if unavailable; cleanup `cua sb rm <sandbox> --force`.
 ```
 Success: add `needs-human-review`, assign Jakub Sarnowski (human), comment `Human review session: <id/link>`, PR, Branch. Failure: no label/reassign; comment error + exact command; stay In Review; stop.
