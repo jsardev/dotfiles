@@ -1,60 +1,55 @@
 <!-- magpie:begin · written by magpie from its Library -->
 ## General
-
-- When reporting information to me, be extremely concise and sacrifice grammar for the sake of concision.
+- Be extremely concise when reporting information; sacrifice grammar for concision.
 
 ## Product lists: link every item
+- Put a direct link beside every tool, product, service or compared item: official site, GitHub repo or the relevant docs page. Never leave a bare product name.
+- In tables and visuals, link the name or give the URL its own column; if links cannot fit, list URLs below.
+- Link the primary source (vendor page, repo, MCP setup docs), never an affiliate link or directory page when a primary source exists.
+- Only use URLs you have seen or can verify; mark unverified ones as unverified.
 
-- Whenever I ask for tools, products, services or a comparison, put a direct link on every one — official site, GitHub repo, or the docs page that matters — right next to the name. A bare product name I have to search for is not an answer.
-- Tables and visuals included: make the name a link, or give the URL its own column. If the visual cannot carry links, list the URLs directly under it.
-- Link the source I would actually open: vendor page, repo, or MCP setup docs. No affiliate links, and no directory page when the primary source exists.
-- Only use URLs you have seen or can verify. If one is unverified, say so instead of inventing a plausible address.
+## Tools first
+- Use the configured tool or MCP server for every job: web search via the search tool, pages via obscura or browser MCP, repos via GitHub tools, memory via memory server. Never hand-roll a substitute.
+- If a tool fails, errors, times out, returns nothing usable or isn't configured: stop and report in 1–2 lines the tool, exact error, task and smallest fix (key, sign-in, restart, config, server). Then wait.
+- Do not fall back to curl, python loops, scrapers, third-party archive APIs, mirrors or proxies for the same data.
+- A source refusal (login wall, paywall, 403, robots policy, no results) is not a tool failure: switch to another configured tool (browser MCP, obscura, another server) or ask me.
+- Code is only for what has no tool: parsing or reshaping tool output, calculations, file and batch work, tests, project glue. Never for web search, reading pages or reaching an API covered by a tool or MCP server.
+- If only a script remains as a route, ask me first, saying which tool route you tried and why it isn't enough.
 
-## Tools first: a broken tool is an incident, not an invitation to improvise
+## Web pages
+- Read pages with local `obscura` CLI: `obscura fetch <URL> --dump markdown` (`/opt/homebrew/bin/obscura` when not on PATH). Do not write scrapers, curl/requests loops or playwright scripts just to read a page.
+- For interaction instead of a plain read — filtering, sorting, login, "show more", scrolling, button pagination, forms, or pages rendering uselessly on plain fetch — use browser MCP. Retry obscura once with adjusted flags (`--stealth`, longer `--wait`), then switch and say why.
+- Pages behind my Chrome session (logins, cookies) belong to browser MCP, not obscura.
+- Once you have the URL or list the data lives at, read the bulk with obscura again instead of clicking through.
+- Never summarise a page you did not fetch; say which route you used ("via obscura", "via browser"). If both fail on a page, report it to me, do not fall back to curl.
 
-- Every job that has a tool or an MCP server for it goes through that tool. Web search through the search tool, a page through obscura or the browser MCP, a repo through the GitHub tools, memory through the memory server. Never hand-roll a substitute for something a tool already covers.
-- When a tool fails — errors out, times out, returns nothing usable, or is not configured at all — stop there and tell me. Do not fall back to curl, a python loop, a scraper, a third-party archive API, a mirror or a proxy to get the same data by other means.
-- Report it in one or two lines: which tool, the exact error it gave, what you were trying to do, and the smallest fix that would make it work (key, sign-in, restart, config, server). Then wait for my call.
-- Say it plainly, e.g. "web_search is broken — ddgs returns 'Web search unavailable' — fix the provider/key and I will retry." A silent workaround is worse than a blocker: it hides a broken tool and gives me results I cannot trust.
-- Do not call a tool broken when the tool worked and the source refused. A login wall, a paywall, one site's 403, a robots policy or "no results for this query" is a reason to switch to another configured tool (browser MCP, obscura, another server) or to ask me — not an outage, and never a reason to write my own client.
-- Code is for what has no tool: parsing or reshaping data a tool already returned, calculations, file and batch work, tests, glue inside a project. It is never the way to search the web, read pages or reach an API that a configured tool or MCP server covers.
-- If after all that a script looks like the only route left, ask me first and say which tool route you tried and why it is not enough.
+## Code comments
+- Do not add comments that restate code; use clear names, small functions and obvious structure.
+- Comment only a non-obvious why: an upstream bug workaround, platform quirk, external spec magic number, or subtle invariant a future reader could break. Delete commented-out code; git history keeps it.
+- Doc comments only where the language or project convention expects them (public API, exported types), saying only what callers cannot infer.
 
-## Web pages: Obscura to read, browser MCP to interact
+## Git commits and PRs
+- Commits use Conventional Commits: `<type>(<scope>): <description>` with type feat, fix, docs, style, refactor, perf, test, build, ci, chore or revert; scope optional.
+- Commit subjects and PR titles: lowercase every word including proper nouns and product names, imperative, no trailing period.
+- Commit and PR bodies use normal capitalisation. Write a commit body only when it adds why or context the subject cannot carry; one logical change per commit.
+- Breaking change: `!` before the colon (`feat(api)!: drop v1`) plus a `BREAKING CHANGE:` footer explaining the migration.
 
-- Any task that needs a web page: read it with the local `obscura` CLI (`obscura fetch <URL> --dump markdown`; `/opt/homebrew/bin/obscura` when it is not on PATH). Do not write your own scraper, curl/requests loop or playwright script just to read a page.
-- When the task needs interaction instead of a plain read — filtering, sorting, login, "show more", scrolling, button pagination, forms, or a page that renders uselessly for a plain fetch — use the browser MCP. Give obscura one retry with adjusted flags (`--stealth`, longer `--wait`) first, then switch and say why.
-- Pages behind my Chrome session (logins, cookies) belong to the browser MCP, not obscura.
-- Once you have the URL or list the data lives at, read the bulk with obscura again instead of clicking through the rest.
-- Never summarise a page you did not actually fetch, and say which route you used ("via obscura", "via browser"). If obscura and the browser both fail on a page, that is a report to me, not a cue for curl.
+## Verifying UI changes
+- To check built or changed UI (HTML file, local app, dev server, `dist/`), use the T3 Code in-app browser: `tools.browser.*` (`tabs.open({ url })` or `tabs.open({ path })`, `snapshot`, `click`, `fill`, `select`, `check`, `press`, `evaluate`, `screenshot`, `tabs.close`). Load the `browser` skill before the first call.
+- Use Magpie Browser (`magpie-browser__browser`) only when the T3 Code browser is unavailable (`[browser.not_attached]`, tool missing, desktop app not open) or the task is explicitly about my Chrome session.
+- Close every tab you opened (`tabs.close` / `tab_close`) and say which browser you used ("via T3 Code browser", "via Magpie Browser"). If neither browser works, say plainly what you did not verify.
 
-## Code comments: only what the code cannot say itself
+## Tuff MCP
+- Write titles and labels (tasks, projects, documents, etc.) in lowercase.
+- Write everything else (descriptions, comments and other text) in normal case.
+- Tuff sets each project's uppercase key itself; do not try to choose or change it.
 
-- Do not add comments. Write code that explains itself: names that say what a thing is, small functions, obvious structure. A comment that restates the next line ("increment the counter", "loop over the items", "return the result") is noise — delete it.
-- Comment only when the code genuinely cannot explain itself: a non-obvious why, a workaround for an upstream bug or a platform quirk, a magic number from an external spec, a subtle invariant a future reader would break. If the code already reads like a clear sentence, it needs no comment.
-- Doc comments only where the language or project convention expects them (public API, exported types), and then say what a caller cannot infer — not what the body does line by line.
-- Delete commented-out code instead of keeping it behind a comment; version history already holds it.
-
-## Git commits: Conventional Commits, always
-
-- Any commit any agent makes, in any repo, uses Conventional Commits: `<type>(<scope>): <description>`, with type one of feat, fix, docs, style, refactor, perf, test, build, ci, chore, revert. Scope optional.
-- The whole subject line is lowercase — every word, proper nouns and product names included. Imperative, no trailing period. The body is written normally, with normal capitalisation.
-- PR titles are fully lowercase too, every word, no trailing period. PR bodies are written normally, with normal capitalisation.
-- Breaking change: add `!` before the colon (`feat(api)!: drop v1`) and a `BREAKING CHANGE:` footer explaining the migration.
-- Write the body only when it adds why or context the subject cannot carry. One logical change per commit.
-
-## Verifying your own work: T3 Code browser first, Magpie Browser as fallback
-
-- When you build or change UI (an HTML file, a local app, a dev server, `dist/`) and want to check the result — click, test filters, scroll, take a screenshot — use the T3 Code in-app browser (`tools.browser.*`: `tabs.open({ url })` or `tabs.open({ path })`, `snapshot`, `click`, `fill`, `select`, `check`, `press`, `evaluate`, `screenshot`, `tabs.close`). Load the `browser` skill before the first call. It shows beside the conversation and never touches the user's Chrome.
-- Use Magpie Browser (`magpie-browser__browser`) only when the T3 Code browser is unavailable (`[browser.not_attached]`, tool missing, desktop app not open) or when the task is explicitly about the user's Chrome session (logins, cookies).
-- If the T3 Code browser is unavailable and you fall back to Magpie Browser, close every tab you opened. If neither browser works, say plainly what you did not verify.
-- Close the tabs you opened (`tabs.close` / `tab_close`) and say which browser you used ("via T3 Code browser", "via Magpie Browser").
-
-## Tuff (MCP): titles and labels lowercase, the rest normal case
-
-- When you work with Tuff through its MCP server, write titles and labels (tasks, projects, documents, etc.) in lowercase.
-- Tuff sets each project's uppercase key itself from its name; don't try to choose or change it.
-- Write everything else (descriptions, comments, and other text) in normal case.
+## Desktop app testing
+- Launch and test desktop apps (native, Electron, Tauri, Flutter: anything with windows, menus, dialogs, tray, notifications or an installer) **only in a fresh clone of a golden VMPal VM**, never on this Mac. Treat this Mac as editor and build host.
+- Golden VMs: `golden-macos` (macOS 27.3) for macOS builds and `golden-ubuntu` (Ubuntu 26.04 GNOME) for Linux; kept shut down and clean, 4 CPU / 4 GB, with accessibility tree, agent control and admin commands enabled. Clone per test: `vmpal clone golden-macos --name <clone> --shut-down --start --wait`. Never modify a golden VM; delete every clone when done, also on failure.
+- Drive UI from the accessibility tree: `vmpal ui <clone> tree` first, then `click`, `type`, `key` with the coordinates it prints. Screenshot only as final evidence or where the tree exposes nothing (custom-drawn views, canvas, games).
+- Plain web testing with no desktop shell stays local (headless browser, Playwright, agent-browser).
+- Read the `vmpal-desktop-testing` skill before testing; it has the full workflow, launch commands and gotchas.
 
 ## Memory
 
