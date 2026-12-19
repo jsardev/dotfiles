@@ -49,6 +49,7 @@
     ~/.config/opencode/agents: src/opencode/agents
     ~/.config/opencode/commands: src/opencode/commands
     ~/.local/bin/gp: src/scripts/gp
+    ~/.local/bin/t3-stop-thread-processes: src/scripts/t3-stop-thread-processes
 
 - shell:
     - ~/.dotfiles/src/scripts/create-secrets.sh
