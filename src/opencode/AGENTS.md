@@ -39,6 +39,9 @@
 - Use Magpie Browser (`magpie-browser__browser`) only when the T3 Code browser is unavailable (`[browser.not_attached]`, tool missing, desktop app not open) or the task is explicitly about my Chrome session.
 - Close every tab you opened (`tabs.close` / `tab_close`) and say which browser you used ("via T3 Code browser", "via Magpie Browser"). If neither browser works, say plainly what you did not verify.
 
+## T3 Code dev servers
+- Start long-running processes for the user (dev server, watcher, preview) with `T3CODE_THREAD_ID=<current T3 thread id>` in the environment so T3 Code → Servers pins them to this thread. OpenCode shells do not inherit it; pass the T3 thread id explicitly (not the OpenCode session id).
+
 ## Tuff MCP
 - Write titles and labels (tasks, projects, documents, etc.) in lowercase.
 - Write everything else (descriptions, comments and other text) in normal case.
