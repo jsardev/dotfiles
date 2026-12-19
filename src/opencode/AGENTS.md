@@ -50,10 +50,10 @@
 - If the T3 Code browser is unavailable and you fall back to Magpie Browser, close every tab you opened. If neither browser works, say plainly what you did not verify.
 - Close the tabs you opened (`tabs.close` / `tab_close`) and say which browser you used ("via T3 Code browser", "via Magpie Browser").
 
-## Kaneo (MCP): titles and labels lowercase, project keys uppercase, the rest normal case
+## Tuff (MCP): titles and labels lowercase, the rest normal case
 
-- When you work with Kaneo through its MCP server, write titles and labels (tasks, projects, etc.) in lowercase.
-- When creating a Kaneo project, set its `slug` (the key used in ticket ids like `PHN-12`) to an uppercase abbreviation that is a meaningful mix of letters from the project name (e.g. `pinghorn` -> `PHN`), never mechanically the first 3 letters and never the full name.
+- When you work with Tuff through its MCP server, write titles and labels (tasks, projects, documents, etc.) in lowercase.
+- Tuff sets each project's uppercase key itself from its name; don't try to choose or change it.
 - Write everything else (descriptions, comments, and other text) in normal case.
 
 ## Memory
