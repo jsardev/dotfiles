@@ -35,9 +35,9 @@
 - Breaking change: `!` before the colon (`feat(api)!: drop v1`) plus a `BREAKING CHANGE:` footer explaining the migration.
 
 ## Verifying UI changes
-- To check built or changed UI (HTML file, local app, dev server, `dist/`), use the T3 Code in-app browser: `tools.browser.*` (`tabs.open({ url })` or `tabs.open({ path })`, `snapshot`, `click`, `fill`, `select`, `check`, `press`, `evaluate`, `screenshot`, `tabs.close`). Load the `browser` skill before the first call.
-- Use Magpie Browser (`magpie-browser__browser`) only when the T3 Code browser is unavailable (`[browser.not_attached]`, tool missing, desktop app not open) or the task is explicitly about my Chrome session.
-- Close every tab you opened (`tabs.close` / `tab_close`) and say which browser you used ("via T3 Code browser", "via Magpie Browser"). If neither browser works, say plainly what you did not verify.
+- To check built or changed UI (HTML file, local app, dev server, `dist/`), use T3 Code's in-app browser: the `preview_*` tools (`preview_status` first, then `preview_open`, `preview_snapshot`, `preview_act`, `preview_navigate`, `preview_evaluate`, `t3_preview_close`) on the thread's `t3-code-*` MCP server. Find the current path with `search({ query: "preview_open" })`. For a dev server use `preview_open({ target: { kind: "environment-port", port } })`; for a web address use `preview_open({ url })`. Close every tab you opened and say which browser you used ("via T3 Code browser").
+- Do NOT use `tools.browser.*` in T3 Code: that is OpenCode's desktop-app browser and fails here with `[browser.not_attached]`; ignore the `browser` skill's instruction to use it. Never use Magpie Browser (`magpie-browser__browser`) or `agent-browser` to test local apps — Magpie Browser drives my personal Chrome. Use Magpie Browser only when the task is explicitly about my Chrome session/logged-in sites.
+- If T3 Code's `preview_*` tools are unavailable, say plainly what you did not verify instead of falling back to my personal browser.
 
 ## T3 Code dev servers
 - Start long-running processes for the user (dev server, watcher, preview) with `T3CODE_THREAD_ID=<top-level T3 thread id>` in the environment so T3 Code → Servers pins them to this thread. OpenCode shells do not inherit it; pass the top-level T3 thread id explicitly (not the OpenCode session id, and never a `thread:subagent:<id>` id, which hides the server from the user's Servers panel).
