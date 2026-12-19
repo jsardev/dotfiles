@@ -40,7 +40,7 @@
 - Close every tab you opened (`tabs.close` / `tab_close`) and say which browser you used ("via T3 Code browser", "via Magpie Browser"). If neither browser works, say plainly what you did not verify.
 
 ## T3 Code dev servers
-- Start long-running processes for the user (dev server, watcher, preview) with `T3CODE_THREAD_ID=<current T3 thread id>` in the environment so T3 Code → Servers pins them to this thread. OpenCode shells do not inherit it; pass the T3 thread id explicitly (not the OpenCode session id).
+- Start long-running processes for the user (dev server, watcher, preview) with `T3CODE_THREAD_ID=<top-level T3 thread id>` in the environment so T3 Code → Servers pins them to this thread. OpenCode shells do not inherit it; pass the top-level T3 thread id explicitly (not the OpenCode session id, and never a `thread:subagent:<id>` id, which hides the server from the user's Servers panel).
 
 ## Tuff MCP
 - Write titles and labels (tasks, projects, documents, etc.) in lowercase.
