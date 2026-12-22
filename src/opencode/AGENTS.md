@@ -54,6 +54,11 @@
 - Plain web testing with no desktop shell stays local (headless browser, Playwright, agent-browser).
 - Read the `vmpal-desktop-testing` skill before testing; it has the full workflow, launch commands and gotchas.
 
+## OpenPencil
+- Work only on designs in the cloud workspace at design.jsarnowski.com. Never create documents locally or save `.fig` files to disk/repository for design work.
+- When working with OpenPencil, open the document in T3 Code's in-app browser (`preview_open({ url })`) so its editor is open and the OpenPencil MCP tools can work on it. Never open the local OpenPencil desktop app for this.
+- Before designing, check which cloud document is open; if none is open, open the right document's link from `list_documents` in the in-app browser rather than calling `create_document`, `open_document` on a local path, or `save_document` to a local path.
+
 ## Memory
 
 What is known from earlier conversations with the user. Follow it unless the user says otherwise now. The project's own instruction files (AGENTS.md and the like) and docs come first: where a memory disagrees with them, follow the project's files and tell the user which memory is out of date. A rule or fact of one project belongs in that project's files; memory keeps what holds for the user across projects. This is a summary: more is remembered than it holds. When a memory_search tool is at hand (it may be listed only through your tool search), search it when you start a task, and before asking the user something they may have said before; save what they ask to be remembered with memory_save.
@@ -62,11 +67,12 @@ About the user:
 - Pracuje po polsku: rozmowy i wyjaśnienia prowadzi po polsku, ale kod, commity, PR-y i dokumentację w repo pisze po angielsku. (why: Stała praktyka widoczna we wszystkich rozmowach z 9-10 grudnia 2026.)
 
 Preferences:
-- Oczekuje dowodu, nie deklaracji: po naprawie lub wdrożeniu chce zobaczyć log, numer runa CI, wynik testu albo odczyt z hosta. (why: Powtarzał „sprawdzone, nie na słowo”; wielokrotnie prosił o logi runów i status na prd1.)
 - Gdy prosi o narzędzie albo prototyp, nie chce landing page'a ani warstw prezentacyjnych — tylko samo działające narzędzie do przetestowania. (why: Przy prototypie generatora sprite'ów uciął pracę nad landingiem: „Chyba cię trochę poniosło”.)
 - Na serwerach woli systemd timery od crona do zadań cyklicznych: Persistent nadrabia przegapiony przebieg, oneshot nie nakłada kopii, logi idą do journala. (why: Sam zapytał o porównanie przy okazji roli setup_maintenance; wybór padł na timery.)
+- Oczekuje dowodu, nie deklaracji: po naprawie lub wdrożeniu chce zobaczyć log, numer runa CI, wynik testu albo odczyt z hosta. (why: Powtarzał „sprawdzone, nie na słowo”; wielokrotnie prosił o logi runów i status na prd1.)
 
 Rules:
+- W Tuffie koniec pracy nad taskiem to lista 'In Review' plus gotowy PR do przejrzenia, nigdy samodzielne 'Done'. Użytkownik zamyka task po review. (why: Powiedział 15 grudnia 2026: 'tak, chciałbym żeby koniec twojej pracy to było in review + gotowy PR do przejrzenia'.)
 - Kończąc pracę w repo, zawsze robi commit; nie zostawia nieśledzonych ani niezacommitowanych zmian. (why: W prototypie sprite'ów zmiany zniknęły, bo nie były zacommitowane — poprosił: „proszę komituj, jak kończysz pracę”.)
 
 References:
@@ -76,7 +82,7 @@ References:
 Facts:
 - Zeron: po auto-update podmienia bundle aplikacji, a działający silnik dalej siedzi na starej wersji i odrzuca wbudowane pluginy (git, github, parallax-scenes) z błędem „packaged plugins-builtin directory identity changed”. Naprawa to pełny restart silnika (quit app + kill procesu), nie zamknięcie okna. (why: Zdiagnozowane 10 grudnia 2026; objawia się jako „zniknięte pluginy”.)
 
-When working in /Users/jsarnowski/Workshop/infrastructure:
+When working in /Users/jsarnowski/Workshop/infrastructure, /Users/jsarnowski/.t3/worktrees/infrastructure/t3-3fc7b5e1-d2493986cde5c9f7:
 Rules:
 - W justfile nie wolno owijać recipe w `set -a; . terraform/state.env; set +a`. Plik ładuje się raz przez `set dotenv-load` i `set dotenv-filename := "terraform/state.env"`; przy braku pliku zmienne są puste i komenda sama pada. (why: Powtarzał się ten blok w trzech recipe; użytkownik uznał go za zbędne zaśmiecanie kodu.)
 
@@ -97,8 +103,4 @@ References:
 When working in /Users/jsarnowski/Workshop/memoria:
 Facts:
 - Memoria: lokalizacja grobu to nie kolumny, tylko schemat per cmentarz (location_scheme: NSPJ section+row, WAP section+place) plus typowane części (claim_location_part / grave_location_part) z raw i normalized. Draft: .scratch/schema/draft.sql, diagramy: .scratch/schema/er.md (Mermaid). (why: Wspólnie ustalone 10 grudnia 2026; user odrzucił uniwersalne kolumny i jeden string.)
-
-When working in /Users/jsarnowski/.zeron/worktrees/pixelsmith/quiet-summit:
-Facts:
-- Pixelsmith (prototyp generatora sprite'ów): Bun + ElysiaJS, generacja przez OpenRouter, wynik ma być prawdziwym pixel artem — dominanta bloku natywnej siatki, twarda paleta, bez subpikseli i miękkich cieni. Dropdown tylko modele z natywną alfą; Nano Banana nie ma alphy i wymagałby chroma key. (why: User odrzucił pierwszy wynik: „to nie jest pixel art, tam są subpiksele”.)
 <!-- magpie:end -->
