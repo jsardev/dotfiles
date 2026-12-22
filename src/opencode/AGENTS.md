@@ -57,6 +57,7 @@
 ## OpenPencil
 - Work only on designs in the cloud workspace at design.jsarnowski.com. Never create documents locally or save `.fig` files to disk/repository for design work.
 - When working with OpenPencil, open the document in T3 Code's in-app browser (`preview_open({ url })`) so its editor is open and the OpenPencil MCP tools can work on it. Never open the local OpenPencil desktop app for this.
+- If the cloud document lacks something you expect (comments, changes, etc. that may exist only locally and were never saved/uploaded to cloud), stop and ask me where it is; do not inspect or use the local desktop app to look for it.
 - Before designing, check which cloud document is open; if none is open, open the right document's link from `list_documents` in the in-app browser rather than calling `create_document`, `open_document` on a local path, or `save_document` to a local path.
 
 ## Memory
