@@ -42,9 +42,10 @@
 ## T3 Code dev servers
 - Start long-running processes for the user (dev server, watcher, preview) with `T3CODE_THREAD_ID=<top-level T3 thread id>` in the environment so T3 Code → Servers pins them to this thread. OpenCode shells do not inherit it; pass the top-level T3 thread id explicitly (not the OpenCode session id, and never a `thread:subagent:<id>` id, which hides the server from the user's Servers panel).
 
-## Tuff MCP
-- Write titles and labels (tasks, projects, documents, etc.) in lowercase.
+## Tickets and tasks (Tuff, Kata, issue trackers)
+- Write ticket and task titles and labels (tasks, projects, documents, issues, etc.) in lowercase.
 - Write everything else (descriptions, comments and other text) in normal case.
+- Write tickets and tasks in English, even when the conversation is in Polish.
 - Tuff sets each project's uppercase key itself; do not try to choose or change it.
 
 ## Desktop app testing
@@ -64,10 +65,8 @@
 
 What is known from earlier conversations with the user. Follow it unless the user says otherwise now. The project's own instruction files (AGENTS.md and the like) and docs come first: where a memory disagrees with them, follow the project's files and tell the user which memory is out of date. A rule or fact of one project belongs in that project's files; memory keeps what holds for the user across projects. This is a summary: more is remembered than it holds. When a memory_search tool is at hand (it may be listed only through your tool search), search it when you start a task, and before asking the user something they may have said before; save what they ask to be remembered with memory_save.
 
-About the user:
-- Pracuje po polsku: rozmowy i wyjaśnienia prowadzi po polsku, ale kod, commity, PR-y i dokumentację w repo pisze po angielsku. (why: Stała praktyka widoczna we wszystkich rozmowach z 9-10 grudnia 2026.)
-
 Preferences:
+- Pracuje po polsku: rozmowy i wyjaśnienia prowadzi po polsku, ale kod, commity, PR-y i dokumentację w repo pisze po angielsku. (why: Użytkownik pisze po polsku ('Czy na Macu jestem w stanie z Doka usunąć findera?').)
 - Gdy prosi o narzędzie albo prototyp, nie chce landing page'a ani warstw prezentacyjnych — tylko samo działające narzędzie do przetestowania. (why: Przy prototypie generatora sprite'ów uciął pracę nad landingiem: „Chyba cię trochę poniosło”.)
 - Na serwerach woli systemd timery od crona do zadań cyklicznych: Persistent nadrabia przegapiony przebieg, oneshot nie nakłada kopii, logi idą do journala. (why: Sam zapytał o porównanie przy okazji roli setup_maintenance; wybór padł na timery.)
 - Oczekuje dowodu, nie deklaracji: po naprawie lub wdrożeniu chce zobaczyć log, numer runa CI, wynik testu albo odczyt z hosta. (why: Powtarzał „sprawdzone, nie na słowo”; wielokrotnie prosił o logi runów i status na prd1.)
@@ -105,3 +104,6 @@ When working in /Users/jsarnowski/Workshop/memoria:
 Facts:
 - Memoria: lokalizacja grobu to nie kolumny, tylko schemat per cmentarz (location_scheme: NSPJ section+row, WAP section+place) plus typowane części (claim_location_part / grave_location_part) z raw i normalized. Draft: .scratch/schema/draft.sql, diagramy: .scratch/schema/er.md (Mermaid). (why: Wspólnie ustalone 10 grudnia 2026; user odrzucił uniwersalne kolumny i jeden string.)
 <!-- magpie:end -->
+
+## JSARDev Design
+Before any design work in OpenPencil, load the `jsardev-design` skill and follow it. It routes to `jsardev-design-init`, `jsardev-design-prototype`, `jsardev-design-foundations`, and `jsardev-design-implement`.
