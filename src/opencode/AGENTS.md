@@ -106,4 +106,4 @@ Facts:
 <!-- magpie:end -->
 
 ## JSARDev Design
-Before any design work in OpenPencil, load the `jsardev-design` skill and follow it. It routes to `jsardev-design-init`, `jsardev-design-prototype`, `jsardev-design-foundations`, and `jsardev-design-implement`.
+Before any design work in OpenPencil, load the `jsardev-design` skill and follow it. It routes to `jsardev-design-init`, `jsardev-design-directions`, `jsardev-design-foundations`, and `jsardev-design-implement`.
