@@ -33,6 +33,7 @@
 - Commit subjects and PR titles: lowercase every word including proper nouns and product names, imperative, no trailing period.
 - Commit and PR bodies use normal capitalisation. Write a commit body only when it adds why or context the subject cannot carry; one logical change per commit.
 - Breaking change: `!` before the colon (`feat(api)!: drop v1`) plus a `BREAKING CHANGE:` footer explaining the migration.
+- When working in a git worktree, always push the branch, open a pull request with your changes and link it to the session/thread (`pull_request_create` or `link_pull_request`) before finishing; never leave work only on a worktree branch. Skip only when the user explicitly says not to open a PR.
 
 ## Verifying UI changes
 - To check built or changed UI (HTML file, local app, dev server, `dist/`), use T3 Code's in-app browser: the `preview_*` tools (`preview_status` first, then `preview_open`, `preview_snapshot`, `preview_act`, `preview_navigate`, `preview_evaluate`, `t3_preview_close`) on the thread's `t3-code-*` MCP server. Find the current path with `search({ query: "preview_open" })`. For a dev server use `preview_open({ target: { kind: "environment-port", port } })`; for a web address use `preview_open({ url })`. Close every tab you opened and say which browser you used ("via T3 Code browser").
