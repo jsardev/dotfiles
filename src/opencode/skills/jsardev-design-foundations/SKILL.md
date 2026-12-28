@@ -1,69 +1,71 @@
 ---
 name: jsardev-design-foundations
-description: JSARDev Design stage 3 — extract the project's token system from the chosen Direction in OpenPencil, build the Foundations page, and rebuild the chosen screen as the token-bound canonical screen on Screens. Use after a Direction has been chosen and before implementing screens or components.
+description: JSARDev Design stage 3 — turn the approved Final direction into shadcn-named tokens and a shadcn component library in OpenPencil. Builds the Foundations page (token sheet) and Components page (full standard shadcn variant axes for every component visible on the screen). No screens in this stage. Use after Final direction is approved.
 ---
 
 # JSARDev Design — Foundations
 
-Stage 3: turn the chosen Direction into the project's tokens and canonical screen. End by asking the user to approve Foundations. Do not build reusable components or additional screens here.
+Stage 3: tokens and components for the approved `Final direction`. End by asking the user to approve Foundations. Do not build screens here — the target screen is built in `jsardev-design-implement`.
 
-Read [references/tokens.md](references/tokens.md) before generating anything.
+Read [references/tokens.md](../jsardev-design/references/tokens.md) and [references/components.md](../jsardev-design/references/components.md) before building anything.
 
 ## Preconditions
 
-- A `Mood board` brief and a `Directions` page with a chosen direction exist. If the user just stated the choice in this conversation, record it in the `Directions` Spec (`Chosen direction: <letter> — <name>`). If no direction was chosen, ask the user to pick or route back to `jsardev-design-directions`.
-- Re-read the brief: key screen frame ID, platform, viewport, brand color (if any), theme modes (Light / Dark / both), language, copy frame, real material, avoid list.
+- `PRODUCT.md` has the brief and `## Design`; `Directions` has an approved `Final direction` frame. If not, route back to `jsardev-design-directions` (or init when the brief is missing).
+- Re-read `PRODUCT.md`: key screen, platform, viewport, theme modes, UI language, copy frame, avoid list, brand color if any.
+- Read the `Final direction` frame and the `Directions` Spec for picks and tweaks.
 
 ## Craft skills
 
 Load before the work they govern:
 
 - `better-colors` — **before** choosing any color role or ramp; mandatory for this stage.
-- `better-typography` — before setting the type scale and type roles.
-- `better-ui` — before defining radius, shadow and elevation roles.
+- `better-typography` — before setting the type scale.
+- `better-ui` — before defining radius, shadow and elevation.
+- `ui-sdk` — before designing a custom component shadcn does not ship.
 
-Translate their rules to OpenPencil variables, not CSS.
+Translate their rules to OpenPencil variables and props, not CSS.
 
-## 1. Choose the preset
+## 1. Tokens
 
-Pick `product`, `editorial` or `soft` from [references/tokens.md](references/tokens.md) that matches the chosen Direction and say why in one sentence. If two fit and the choice changes the result, ask one question with a recommendation. Record `Preset: <name>` in the Foundations Spec.
+Follow [references/tokens.md](../jsardev-design/references/tokens.md).
 
-## 2. Generate tokens from zero
+- Two collections: `Semantic` (shadcn CSS variable names: colors and radius) and `Primitives` (color ramps and Tailwind v4 theme scales: spacing, type, tracking, weight, shadow). Use only the shadcn roles the design consumes; add `sidebar*` and `chart-*` only when the screen needs them.
+- Read the `Final direction` for the actual accent, neutral, radius base and font choices; snap them onto Tailwind scale steps rather than keeping arbitrary pixels. Confirm current shadcn token names with the shadcn MCP server or `context7` before naming.
+- Modes: create `Light` always; add `Dark` only when `PRODUCT.md` says Dark or both. Dark is shadcn's `.dark` — roles alias different primitive steps and every used pair is remeasured.
+- Build ramps with `better-colors` OKLCH rules; `standby-design__generate_color_palette` may serve as calculator and contrast check (record its share URL in `Token rules`). Measure contrast for every text/surface pair used in each mode; fix failing pairs before locking.
+- Create variables with `defineVars` / `defineMode` / `designVar` in JSX or `import_design_tokens`, then verify with `variables` or `export_design_tokens`. Semantic color roles must alias primitive variables.
 
-Tokens are generated for this project. Use the preset and the chosen Direction's measured visual traits; never copy another project's values.
-
-- **Collections**: `Primitives` (raw color ramps and raw numeric scales) and `Semantic` (roles; color roles alias primitives, numeric roles alias raw scale steps). Follow the naming, roles and mode rules in [references/tokens.md](references/tokens.md).
-- **Colors**:
-  - Accent = the user's brand color when given; otherwise the dominant accent hue of the chosen Direction. Neutral tinted toward the accent/ink.
-  - One neutral ramp, one accent ramp, plus only status ramps the product actually renders.
-  - Build ramps with the `better-colors` OKLCH rules. Use `standby-design__generate_color_palette` (brandHex, themeName, chromaScale matching the direction) as the OKLCH calculator and sanity check; record its returned share URL in the Foundations Spec. Do not paste its roles blindly — the `Primitives` → `Semantic` structure and the roles you actually use win.
-  - Measure contrast for every text/surface pair actually used, in each mode. Never estimate. If a pair fails, move it to the correct ramp step or adjust the role and remeasure before locking tokens.
-- **Scales**: spacing, radius, border widths, type sizes/line-heights/tracking, shadows/elevation; motion duration/easing only if the product uses motion. Snap chosen-direction values onto the preset scales rather than copying arbitrary pixels. Record font families and weight rules as named typography rules on Foundations (bind the fields OpenPencil can bind to variables; do not invent variable types).
-- **Modes**: create `Light` always; add `Dark` only when the brief says Dark or both. Dark is never a straight inversion: swap semantic roles, lower accent chroma, widen the dark end and remeasure every text/surface pair.
-- Create variables with OpenPencil's variable facilities (`defineVars` / `defineMode` / `designVar` in JSX, or `import_design_tokens`), then verify with `variables` or `export_design_tokens`. Semantic color tokens must reference primitive variables, not duplicate hex values.
-
-## 3. Build the `Foundations` page
+## 2. `Foundations` page
 
 Create it lazily with `create_page { name: "Foundations" }` if missing.
 
-- A `Spec` layer `Token rules` with: preset and why, brand color source, modes, accent/neutral derivation, `standby-design` share URL (if used), measured contrast pairs, font families and weights, and any extension rules for future tokens.
-- A visual token sheet, all specimens bound to semantic variables:
-  - palette swatches with token name, resolved value and role;
-  - type specimens at each type role (display, headings, body, caption, label), bound to its type tokens;
-  - spacing bars/inset examples bound to spacing roles;
-  - radius samples, border widths, elevation/shadow samples;
-  - both Light and Dark views when both exist.
-- No orphan steps: every primitive ramp step is referenced by a semantic role or documented as part of the scale; no unused status ramp.
+- A `Spec` layer `Token rules` with: accent source, modes, mapping table (shadcn token → OpenPencil collection/name → CSS variable or Tailwind class), measured contrast pairs, font families and weights, `standby-design` URL if used, extension rules.
+- A visual token sheet, all specimens bound to tokens:
+  - color swatches with role name, resolved value and use, in each mode;
+  - type specimens for the scale steps with family and weight rules;
+  - spacing bars on the Tailwind spacing scale;
+  - radius samples (`radius`, `radius-sm/md/lg/xl`), shadow samples and border widths;
+  - Light and Dark views when both exist.
+- No orphan tokens: every ramp step is consumed by a semantic role or documented as part of the scale; no unused status ramp.
 
-## 4. Rebuild the canonical screen
+## 3. `Components` page
 
-- Create `Screens` lazily with `create_page { name: "Screens" }` if missing.
-- Rebuild the chosen Direction frame as `Canonical screen — <key screen>` on `Screens`: same content, copy and composition, with auto layout where it helps. Bind every color/fill/stroke, text size/leading/tracking, padding/gap, radius, border width and shadow to a semantic token (`designVar` / variable references). No raw values for those; layout dimensions/grid columns that are not tokens may stay numeric.
-- Do not create components, component sets or instances yet — frames, text, icons and shapes only.
-- Leave the original chosen Direction frame untouched on `Directions` as reference.
-- Refresh the `Directions` Spec `Chosen direction` if not already recorded.
-- Validate: export the Direction and the canonical screen, compare them side by side or with `diff_pixels`; any difference must be an explained token-snapping change. Run `lint`/variables check and fix real findings.
+Create it lazily with `create_page { name: "Components" }` if missing.
 
-## 5. Stop
+- List the shadcn components visible on `Final direction` (for example `Button`, `Input`, `Card`, `Badge`, `Tabs`, `Sidebar`, `Table`, `Dialog`, `DropdownMenu`). Confirm each component's current anatomy, props and `variant`/`size` values live with the shadcn MCP server or `context7`.
+- Build each as a `ComponentSet` named with the shadcn component name, following [references/components.md](../jsardev-design/references/components.md): shadcn part layer names, **full standard shadcn variant axes** (`variant`, `size` with shadcn values, even when the screen shows only one), `TEXT` properties for copy, `BOOLEAN` for visibility, `INSTANCE_SWAP` for lucide icons, slots for variable content. Use OpenPencil's Reka UI parts where shadcn is built on Reka.
+- For a custom component shadcn does not ship, load the `ui-sdk` skill for parts and behavior, then build it with the same naming and axis discipline.
+- Every color, radius, border and spacing binds `Semantic` tokens or `Primitives` Tailwind scales; no raw values, no primitive color ramps.
+- Add a `Spec` layer `Component rules` on the page: each component's purpose, parts, axes, shadcn source checked, when not to use it.
+- Verify real instances: every variant once, boolean off/on, long copy, narrow width, icon swap, disabled/invalid where they exist.
 
-Report the preset, collection/token counts, key roles, `standby-design` link, measured contrast results and the canonical-screen comparison. Ask the user to approve Foundations. Do not start `jsardev-design-implement` work in this stage.
+## 4. Stop
+
+Check before reporting:
+
+- `Foundations` token sheet exported and inspected in each mode; contrast measured;
+- every component visible on `Final direction` exists as a shadcn-named `ComponentSet` with full standard axes and semantic bindings;
+- no screen was created on `Screens`; no raw values outside `Directions`.
+
+Report token collections and counts, key roles, modes, contrast results, components with axes, and the `Token rules` / `Component rules` specs. Ask the user to approve Foundations; next stage is `jsardev-design-implement`.
