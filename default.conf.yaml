@@ -48,11 +48,6 @@
     ~/.config/opencode/opencode.jsonc: src/opencode/opencode.jsonc
     ~/.config/opencode/agents: src/opencode/agents
     ~/.config/opencode/commands: src/opencode/commands
-    ~/.config/magpie/library/skills/jsardev-design: src/opencode/skills/jsardev-design
-    ~/.config/magpie/library/skills/jsardev-design-directions: src/opencode/skills/jsardev-design-directions
-    ~/.config/magpie/library/skills/jsardev-design-foundations: src/opencode/skills/jsardev-design-foundations
-    ~/.config/magpie/library/skills/jsardev-design-implement: src/opencode/skills/jsardev-design-implement
-    ~/.config/magpie/library/skills/jsardev-design-init: src/opencode/skills/jsardev-design-init
     ~/.local/bin/gp: src/scripts/gp
     ~/.local/bin/t3-stop-thread-processes: src/scripts/t3-stop-thread-processes
 
