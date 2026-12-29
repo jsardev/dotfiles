@@ -11,16 +11,7 @@
       "type": "remote",
       "url": "http://127.0.0.1:3425/mcp/magpie/hub/opencode",
       "enabled": true,
-    },
-    "rea": {
-      "type": "local",
-      "command": ["bunx", "rea", "mcp"],
-      "enabled": true,
-      "environment": {
-        "HOPPER_LAUNCHER_PATH": "/Users/jsarnowski/Applications/Hopper Disassembler.app/Contents/MacOS/hopper",
-        "JAVA_HOME": "/Users/jsarnowski/.sdkman/candidates/java/current"
-      }
-    },
+    }
   },
   "providers": {
     "magpie": {
