@@ -105,6 +105,3 @@ When working in /Users/jsarnowski/Workshop/memoria:
 Facts:
 - Memoria: lokalizacja grobu to nie kolumny, tylko schemat per cmentarz (location_scheme: NSPJ section+row, WAP section+place) plus typowane części (claim_location_part / grave_location_part) z raw i normalized. Draft: .scratch/schema/draft.sql, diagramy: .scratch/schema/er.md (Mermaid). (why: Wspólnie ustalone 10 grudnia 2026; user odrzucił uniwersalne kolumny i jeden string.)
 <!-- magpie:end -->
-
-## JSARDev Design
-Before any design work in OpenPencil, load the `jsardev-design` skill and follow it. It routes to `jsardev-design-init`, `jsardev-design-directions`, `jsardev-design-foundations`, and `jsardev-design-implement`.

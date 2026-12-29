@@ -48,11 +48,6 @@
     ~/.config/opencode/opencode.jsonc: src/opencode/opencode.jsonc
     ~/.config/opencode/agents: src/opencode/agents
     ~/.config/opencode/commands: src/opencode/commands
-    ~/.config/opencode/skills/jsardev-design: src/opencode/skills/jsardev-design
-    ~/.config/opencode/skills/jsardev-design-directions: src/opencode/skills/jsardev-design-directions
-    ~/.config/opencode/skills/jsardev-design-foundations: src/opencode/skills/jsardev-design-foundations
-    ~/.config/opencode/skills/jsardev-design-implement: src/opencode/skills/jsardev-design-implement
-    ~/.config/opencode/skills/jsardev-design-init: src/opencode/skills/jsardev-design-init
     ~/.config/magpie/library/skills/jsardev-design: src/opencode/skills/jsardev-design
     ~/.config/magpie/library/skills/jsardev-design-directions: src/opencode/skills/jsardev-design-directions
     ~/.config/magpie/library/skills/jsardev-design-foundations: src/opencode/skills/jsardev-design-foundations
