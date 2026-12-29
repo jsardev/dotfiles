@@ -67,8 +67,8 @@
 What is known from earlier conversations with the user. Follow it unless the user says otherwise now. The project's own instruction files (AGENTS.md and the like) and docs come first: where a memory disagrees with them, follow the project's files and tell the user which memory is out of date. A rule or fact of one project belongs in that project's files; memory keeps what holds for the user across projects. This is a summary: more is remembered than it holds. When a memory_search tool is at hand (it may be listed only through your tool search), search it when you start a task, and before asking the user something they may have said before; save what they ask to be remembered with memory_save.
 
 Preferences:
-- Pracuje po polsku: rozmowy i wyjaśnienia prowadzi po polsku, ale kod, commity, PR-y i dokumentację w repo pisze po angielsku. (why: Użytkownik pisze po polsku ('Czy na Macu jestem w stanie z Doka usunąć findera?').)
 - Gdy prosi o narzędzie albo prototyp, nie chce landing page'a ani warstw prezentacyjnych — tylko samo działające narzędzie do przetestowania. (why: Przy prototypie generatora sprite'ów uciął pracę nad landingiem: „Chyba cię trochę poniosło”.)
+- Pracuje po polsku: rozmowy i wyjaśnienia prowadzi po polsku, ale kod, commity, PR-y i dokumentację w repo pisze po angielsku. (why: Użytkownik pisze po polsku ('Czy na Macu jestem w stanie z Doka usunąć findera?').)
 - Na serwerach woli systemd timery od crona do zadań cyklicznych: Persistent nadrabia przegapiony przebieg, oneshot nie nakłada kopii, logi idą do journala. (why: Sam zapytał o porównanie przy okazji roli setup_maintenance; wybór padł na timery.)
 - Oczekuje dowodu, nie deklaracji: po naprawie lub wdrożeniu chce zobaczyć log, numer runa CI, wynik testu albo odczyt z hosta. (why: Powtarzał „sprawdzone, nie na słowo”; wielokrotnie prosił o logi runów i status na prd1.)
 
@@ -83,7 +83,7 @@ References:
 Facts:
 - Zeron: po auto-update podmienia bundle aplikacji, a działający silnik dalej siedzi na starej wersji i odrzuca wbudowane pluginy (git, github, parallax-scenes) z błędem „packaged plugins-builtin directory identity changed”. Naprawa to pełny restart silnika (quit app + kill procesu), nie zamknięcie okna. (why: Zdiagnozowane 10 grudnia 2026; objawia się jako „zniknięte pluginy”.)
 
-When working in /Users/jsarnowski/Workshop/infrastructure, /Users/jsarnowski/.t3/worktrees/infrastructure/t3-3fc7b5e1-d2493986cde5c9f7:
+When working in /Users/jsarnowski/Workshop/infrastructure, /Users/jsarnowski/.t3/worktrees/infrastructure/t3-3fc7b5e1-d2493986cde5c9f7, /Users/jsarnowski/.t3/worktrees/infrastructure/t3-370081e6-b0dc375246c6b629, /Users/jsarnowski/.t3/worktrees/infrastructure/t3-bf516ec9-140781ba643dd420, /Users/jsarnowski/.t3/worktrees/infrastructure/t3-b26521f3-edd20cf3dda92f86, /Users/jsarnowski/.t3/worktrees/infrastructure/t3-f68ac46b-30713bae3b7a929a, /Users/jsarnowski/.t3/worktrees/infrastructure/t3-deploy-kata-service-0047d4cf5a2616d3:
 Rules:
 - W justfile nie wolno owijać recipe w `set -a; . terraform/state.env; set +a`. Plik ładuje się raz przez `set dotenv-load` i `set dotenv-filename := "terraform/state.env"`; przy braku pliku zmienne są puste i komenda sama pada. (why: Powtarzał się ten blok w trzech recipe; użytkownik uznał go za zbędne zaśmiecanie kodu.)
 
@@ -91,10 +91,10 @@ References:
 - Infrastruktura: repo GitHub jsardev/infrastructure, orkiestracja Terramate CLI + OpenTofu, apply z GitHub Actions, stan w OVH S3 s3://jsarnowski-tofu-state/terraform.tfstate; jedyny host produkcyjny to prd1 (ssh admin@prd1, port 789), jeden node klastra Uncloud.
 
 Facts:
+- PostgreSQL na pg1 ma strefę UTC ustawioną przez `ALTER SYSTEM SET timezone/log_timezone='UTC'` i `TZ=UTC` w Infisical (projekt postgres). `TZ` sam nie wystarcza na istniejącym wolumenie — initdb się nie powtarza, więc GUC trzeba ustawić przez ALTER SYSTEM albo `command:` w compose.
 - NetBird (konto app.netbird.io): traffic logs i packet counter są dostępne tylko w planie Business — update_account odrzuca je z HTTP 401. Sieć `external` nie ma martwych zasobów: 7 zasobów bez grup (immich, n8n, ntfy, rallly, bookorbit, cloudreve, linkding) to backendy reverse-proxy services na klastrze eu1.netbird.services, wszystkie z auth:false, dlatego delete_network_resource kończy się 412 'in use by proxy'. (why: Sprawdzone 10 grudnia 2026 przy audycie konta NetBird; zapobiega ponownemu potraktowaniu tych zasobów jako martwej konfiguracji.)
 - NetBird: klucze setup nazywa się po grupie, do której enrolują (`servers` dla Ansible, `github-actions` dla CI), nigdy po nazwie hosta. prd1 jest peerem w grupie `servers`; zasoby prywatne to `vaultwarden.internal` i `pg1.uncloud.internal`, a CI dostaje efemerycznego peera przez akcję `resolve-private-services`.
 - Stategraph to rebrand Terrateam. Self-host OSS daje tylko orkiestrację; Infrastructure-as-a-Database (inventory, insights, SQL po stanie) jest wyłącznie w Enterprise. Decyzja: zostajemy przy orkiestracji + stanie w S3, bez IaDB. (why: Sprawdzone na żywym API: endpoint /states zwraca 404 na obrazie OSS; macierz wersji potwierdza Enterprise.)
-- PostgreSQL na pg1 ma strefę UTC ustawioną przez `ALTER SYSTEM SET timezone/log_timezone='UTC'` i `TZ=UTC` w Infisical (projekt postgres). `TZ` sam nie wystarcza na istniejącym wolumenie — initdb się nie powtarza, więc GUC trzeba ustawić przez ALTER SYSTEM albo `command:` w compose.
 - prd1: rola setup_maintenance trzyma /var/log/sudo-io pod limitem 2 GB (timer dzienny), journald 1 GB, cotygodniowy `docker image prune`. Do sprzątnięcia zostaje legacy /var/lib/pterodactyl (~15 GB) i wolumen calagopus-wings-data (~9 GB) — użytkownik zrobi to sam w osobnej sesji.
 
 When working in /Users/jsarnowski/Workshop/open-pencil:
