@@ -9,3 +9,7 @@ _triwarden_agent="/Users/jsarnowski/Library/Group Containers/FX3VR69P5K.io.githu
 [[ -S "$_triwarden_agent" ]] && export SSH_AUTH_SOCK="$_triwarden_agent"
 unset _triwarden_agent
 . "$HOME/.cargo/env"
+
+# Kiri's docker and kiri commands. Kiri's setup only edits .zprofile and .zshrc,
+# which non-login `zsh -c` shells spawned by agents and scripts never read.
+case ":$PATH:" in *":$HOME/.kiri/bin:"*) ;; *) export PATH="$PATH:$HOME/.kiri/bin" ;; esac
