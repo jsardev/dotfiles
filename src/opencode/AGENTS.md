@@ -43,11 +43,11 @@
 ## T3 Code dev servers
 - Start long-running processes for the user (dev server, watcher, preview) with `T3CODE_THREAD_ID=<top-level T3 thread id>` in the environment so T3 Code → Servers pins them to this thread. OpenCode shells do not inherit it; pass the top-level T3 thread id explicitly (not the OpenCode session id, and never a `thread:subagent:<id>` id, which hides the server from the user's Servers panel).
 
-## Tickets and tasks (Tuff, Kata, issue trackers)
+## Tickets and tasks (Kata, issue trackers)
+- Kata is the default Go-To for task management.
 - Write ticket and task titles and labels (tasks, projects, documents, issues, etc.) in lowercase.
 - Write everything else (descriptions, comments and other text) in normal case.
 - Write tickets and tasks in English, even when the conversation is in Polish.
-- Tuff sets each project's uppercase key itself; do not try to choose or change it.
 
 ## Desktop app testing
 - Launch and test desktop apps (native, Electron, Tauri, Flutter: anything with windows, menus, dialogs, tray, notifications or an installer) **only in a fresh clone of a golden VMPal VM**, never on this Mac. Treat this Mac as editor and build host.
@@ -56,28 +56,23 @@
 - Plain web testing with no desktop shell stays local (headless browser, Playwright, agent-browser).
 - Read the `vmpal-desktop-testing` skill before testing; it has the full workflow, launch commands and gotchas.
 
-## OpenPencil
-- Work only on designs in the cloud workspace at design.jsarnowski.com. Never create documents locally or save `.fig` files to disk/repository for design work.
-- When working with OpenPencil, open the document in T3 Code's in-app browser (`preview_open({ url })`) so its editor is open and the OpenPencil MCP tools can work on it. Never open the local OpenPencil desktop app for this.
-- If the cloud document lacks something you expect (comments, changes, etc. that may exist only locally and were never saved/uploaded to cloud), stop and ask me where it is; do not inspect or use the local desktop app to look for it.
-- Before designing, check which cloud document is open; if none is open, open the right document's link from `list_documents` in the in-app browser rather than calling `create_document`, `open_document` on a local path, or `save_document` to a local path.
+## Design
+- Doop is the default Go-To for design.
 
 ## Memory
 
 What is known from earlier conversations with the user. Follow it unless the user says otherwise now. The project's own instruction files (AGENTS.md and the like) and docs come first: where a memory disagrees with them, follow the project's files and tell the user which memory is out of date. A rule or fact of one project belongs in that project's files; memory keeps what holds for the user across projects. This is a summary: more is remembered than it holds. When a memory_search tool is at hand (it may be listed only through your tool search), search it when you start a task, and before asking the user something they may have said before; save what they ask to be remembered with memory_save.
 
 Preferences:
-- Gdy prosi o narzędzie albo prototyp, nie chce landing page'a ani warstw prezentacyjnych — tylko samo działające narzędzie do przetestowania. (why: Przy prototypie generatora sprite'ów uciął pracę nad landingiem: „Chyba cię trochę poniosło”.)
 - Pracuje po polsku: rozmowy i wyjaśnienia prowadzi po polsku, ale kod, commity, PR-y i dokumentację w repo pisze po angielsku. (why: Użytkownik pisze po polsku ('Czy na Macu jestem w stanie z Doka usunąć findera?').)
+- Gdy prosi o narzędzie albo prototyp, nie chce landing page'a ani warstw prezentacyjnych — tylko samo działające narzędzie do przetestowania. (why: Przy prototypie generatora sprite'ów uciął pracę nad landingiem: „Chyba cię trochę poniosło”.)
 - Na serwerach woli systemd timery od crona do zadań cyklicznych: Persistent nadrabia przegapiony przebieg, oneshot nie nakłada kopii, logi idą do journala. (why: Sam zapytał o porównanie przy okazji roli setup_maintenance; wybór padł na timery.)
 - Oczekuje dowodu, nie deklaracji: po naprawie lub wdrożeniu chce zobaczyć log, numer runa CI, wynik testu albo odczyt z hosta. (why: Powtarzał „sprawdzone, nie na słowo”; wielokrotnie prosił o logi runów i status na prd1.)
 
 Rules:
-- W Tuffie koniec pracy nad taskiem to lista 'In Review' plus gotowy PR do przejrzenia, nigdy samodzielne 'Done'. Użytkownik zamyka task po review. (why: Powiedział 15 grudnia 2026: 'tak, chciałbym żeby koniec twojej pracy to było in review + gotowy PR do przejrzenia'.)
 - Kończąc pracę w repo, zawsze robi commit; nie zostawia nieśledzonych ani niezacommitowanych zmian. (why: W prototypie sprite'ów zmiany zniknęły, bo nie były zacommitowane — poprosił: „proszę komituj, jak kończysz pracę”.)
 
 References:
-- OpenPencil udostępnia MCP pod http://127.0.0.1:7600/mcp. Gdy serwer ma token, odpowiada 401 + Bearer i magpie traktuje go jak OAuth (pętla logowania); rozwiązanie to tokenless clients w OpenPencil albo nagłówek Authorization dodany w magpie — magpie nie ma ustawienia `auth`, tylko `header=`.
 - Super (super.engineering) i Zeron czytają ten sam store sesji OpenCode (~/.local/share/opencode/opencode.db, tabela session_v2), ale historia jest per katalog: `se history list` pokazuje tylko czaty z danego worktree, a `resume_args: --session ses_...` wznawia rozmowę.
 
 Facts:
@@ -96,10 +91,6 @@ Facts:
 - NetBird: klucze setup nazywa się po grupie, do której enrolują (`servers` dla Ansible, `github-actions` dla CI), nigdy po nazwie hosta. prd1 jest peerem w grupie `servers`; zasoby prywatne to `vaultwarden.internal` i `pg1.uncloud.internal`, a CI dostaje efemerycznego peera przez akcję `resolve-private-services`.
 - Stategraph to rebrand Terrateam. Self-host OSS daje tylko orkiestrację; Infrastructure-as-a-Database (inventory, insights, SQL po stanie) jest wyłącznie w Enterprise. Decyzja: zostajemy przy orkiestracji + stanie w S3, bez IaDB. (why: Sprawdzone na żywym API: endpoint /states zwraca 404 na obrazie OSS; macierz wersji potwierdza Enterprise.)
 - prd1: rola setup_maintenance trzyma /var/log/sudo-io pod limitem 2 GB (timer dzienny), journald 1 GB, cotygodniowy `docker image prune`. Do sprzątnięcia zostaje legacy /var/lib/pterodactyl (~15 GB) i wolumen calagopus-wings-data (~9 GB) — użytkownik zrobi to sam w osobnej sesji.
-
-When working in /Users/jsarnowski/Workshop/open-pencil:
-References:
-- OpenPencil: workspace w chmurze pod design.jsarnowski.com; trzyma dokumenty „Memoria — rekoncyliacja” (ekrany Karta sprawy) i „spotload” (ekrany A–F + Components). Designy przeniesione tam z Doopa 10 grudnia 2026.
 
 When working in /Users/jsarnowski/Workshop/memoria:
 Facts:
