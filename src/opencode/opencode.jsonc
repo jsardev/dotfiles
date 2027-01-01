@@ -1,10 +1,10 @@
 {
   "agents": {
     "title": {
-      "model": "magpie/fireworks-nexus/auto",
-    },
+      "model": "magpie/remote/nexus-plan/auto"
+    }
   },
-  "model": "magpie/auto/deepseek-v4.1-flash",
+  "model": "magpie/remote/nexus-plan/accounts/fireworks/models/hy4p1-flash",
   "$schema": "https://opencode.ai/config.json",
   "mcp": {
     "magpie": {
@@ -16,14 +16,14 @@
   "providers": {
     "magpie": {
       "compatibility": {
-        "supportsPromptCacheKey": true,
+        "supportsPromptCacheKey": true
       },
       "name": "magpie",
       "package": "aisdk:@ai-sdk/openai-compatible",
       "settings": {
         "apiKey": "magpie",
-        "baseURL": "http://127.0.0.1:3425/v1",
-      },
-    },
+        "baseURL": "http://127.0.0.1:3425/v1"
+      }
+    }
   },
 }
