@@ -244,6 +244,14 @@ export async function ensureLabel(api, projectId, name) {
 	return made?.id ?? null;
 }
 
+/** A comment's body as the REST API takes it: a ProseMirror doc, not a string. */
+export function docOf(text) {
+	return {
+		type: "doc",
+		content: [{ type: "paragraph", content: [{ type: "text", text }] }],
+	};
+}
+
 /** What a session cut short leaves on its task: a comment saying so, and the label. */
 export async function markInterrupted(api, ref, kind, detail) {
 	const id = await resolveTask(api, ref);
@@ -255,7 +263,7 @@ export async function markInterrupted(api, ref, kind, detail) {
 		kind === "interrupted"
 			? `Agent session interrupted${why ? ` (${why})` : ""} before it finished. The task stays In Progress; the label \`${INTERRUPTED_LABEL}\` marks it.`
 			: `Agent session failed${why ? `: ${why}` : ""}. The task stays In Progress; the label \`${INTERRUPTED_LABEL}\` marks it.`;
-	await api.post(`/api/tasks/${id}/comments`, { body });
+	await api.post(`/api/tasks/${id}/comments`, { body: docOf(body) });
 	if (projectId) {
 		const labelId = await ensureLabel(api, projectId, INTERRUPTED_LABEL);
 		if (labelId) await api.patch(`/api/tasks/${id}`, { labels_add: [labelId] });
