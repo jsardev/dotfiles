@@ -43,8 +43,8 @@
 ## T3 Code dev servers
 - Start long-running processes for the user (dev server, watcher, preview) with `T3CODE_THREAD_ID=<top-level T3 thread id>` in the environment so T3 Code → Servers pins them to this thread. OpenCode shells do not inherit it; pass the top-level T3 thread id explicitly (not the OpenCode session id, and never a `thread:subagent:<id>` id, which hides the server from the user's Servers panel).
 
-## Tickets and tasks (Kata, issue trackers)
-- Kata is the default go-to for task management.
+## Tickets and tasks (Tuff, issue trackers)
+- Tuff is the default go-to for task management (https://tuff.jsarnowski.com, MCP `tuff-admin`).
 - Write ticket and task titles and labels (tasks, projects, documents, issues, etc.) in lowercase.
 - Write everything else (descriptions, comments and other text) in normal case.
 - Write tickets and tasks in English, even when the conversation is in Polish.

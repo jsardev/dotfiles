@@ -1,4 +1,4 @@
-{"plugins":["file:///Users/jsarnowski/.config/opencode/plugins/kata-user"],
+{
   "agents": {
     "title": {
       "model": "magpie/fireworks-nexus/auto",
