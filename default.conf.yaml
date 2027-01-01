@@ -48,6 +48,7 @@
     ~/.config/opencode/opencode.jsonc: src/opencode/opencode.jsonc
     ~/.config/opencode/agents: src/opencode/agents
     ~/.config/opencode/commands: src/opencode/commands
+    ~/.config/opencode/plugins/tuff: src/opencode/plugins/tuff
     ~/.local/bin/gp: src/scripts/gp
     ~/.local/bin/t3-stop-thread-processes: src/scripts/t3-stop-thread-processes
 
